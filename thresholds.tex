@@ -1,0 +1,1729 @@
+% PART 0
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{18,71,112}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,pdftitle={Real-zero thresholds for Appell polynomials and finite free powers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\LP}{\mathcal{LP}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\ca}{C_*}
+\newcommand{\ra}{r_*}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hy}{\mathcal H}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\numberwithin{equation}{section}
+\title{\bfseries Real-zero thresholds for Appell polynomials\\ and finite free powers}
+\author{Anonymous research draft}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an Appell family determined by a formal cumulant series, consider
+the supremum of the positive times at which a nonreal zero occurs.
+We prove that this threshold is comparable to the degree times the
+square of an explicit norm of the higher cumulants.
+The upper constant $(2^{1/3}-1)^{-3}$ is optimal over degrees and
+finite cumulant lists. Below a small constant times this scale, the
+parameters giving only real zeros lie in exponentially short intervals
+separated by definite gaps after rescaling. This proves the lower
+bound in the real-parameter conjecture of Alkan and Ana\c{c}.
+For integer parameters the conclusion changes. Either the threshold
+is of linear order, or the reciprocal moment generating function is
+in the Laguerre--P\'olya class and every positive integer works in
+every degree. We obtain the dichotomy from a rigidity theorem for
+coprime powers. For these exceptional families we determine the
+exact exponential scale of the admissible intervals about sublinear
+lattice points.
+\end{abstract}
+
+\section{The threshold}
+
+For a real formal power series
+\begin{equation}\label{eq:K}
+ K(z)=\frac{z^2}{2}+\sum_{k\ge3}\frac{a_k}{k}z^k
+\end{equation}
+and a real number $t>0$, define monic polynomials by
+\begin{equation}\label{eq:P}
+ \sum_{n\ge0}P_{n,t}(x)\frac{z^n}{n!}
+        =\exp\{xz-t K(z/\sqrt t)\}.
+\end{equation}
+Call $t$ admissible in degree $n$ if all the zeros of $P_{n,t}$ are
+real, allowing repetitions. Write $\Hy_n$ for the set of admissible
+parameters and put
+\[
+ T_n=\sup\bigl(\{0\}\cup ((0,\infty)\setminus\Hy_n)\bigr),
+ \qquad
+ L_n=\max_{3\le k\le n}|a_k|^{1/(k-2)} .
+\]
+All finite-degree statements use only the terms through degree $n$.
+Throughout, $n\ge3$, $d_n=\sqrt{(n-1)(n-2)}$ and
+$\N=\{1,2,\ldots\}$.
+
+\begin{theorem}[Universal threshold]\label{th:universal}
+For every $K$ as in \eqref{eq:K} one has
+\begin{equation}\label{eq:T}
+           c\,nL_n^2\le T_n\le \ca\,d_nL_n^2,\qquad
+           \ca=(2^{1/3}-1)^{-3},
+\end{equation}
+where $c>0$ is absolute. For $t>0$ with $t\ge\ca d_nL_n^2$ the
+zeros are simple and real. The constant $\ca$ cannot be decreased,
+even if one requires the first $n$ coefficients to come from the
+cumulant generating function of a probability law. If $L_n>0$,
+$T_n$ is admissible and $P_{n,T_n}$ has a multiple zero.
+\end{theorem}
+
+The lower bound concerns a whole half-line of parameters. For
+example, there can be admissible positive integers well below the
+threshold. The following theorem describes how much room these
+exceptions have.
+
+\begin{theorem}[Separation]\label{th:sep}
+There exist absolute constants $c_0,c_1>0$ with the following
+property. Suppose $L_n>0$ and $a,b\in\Hy_n$ satisfy
+$0<a<b\le c_0 n L_n^2$. Then
+\begin{equation}\label{eq:separation}
+               b-a\le4b e^{-n/2}
+           \quad\text{or}\quad b-a\ge c_1 L_n^2 .
+\end{equation}
+In particular the admissible parameters in that range are covered
+by $O(n)$ intervals of length at most $4c_0 n L_n^2 e^{-n/2}$.
+\end{theorem}
+
+For the probabilistic application, let $X$ have mean zero, variance
+one and moment generating function finite in a neighborhood of zero.
+Take
+\[
+ K(z)=\log\mathbb E e^{zX},\qquad a_k=\frac{\kappa_k(X)}{(k-1)!},
+ \qquad L=\sup_{n\ge3}L_n.
+\]
+Here $\kappa_k$ are the classical cumulants. Analyticity gives $L<\infty$
+and $L=0$ holds precisely for the standard Gaussian, by uniqueness of
+the moment generating function. For integer $t$, \eqref{eq:P} gives
+the Appell polynomials of the standardized sum of $t$ independent
+copies of $X$.
+
+\begin{corollary}[Real parameters]\label{co:AA}
+For every such non-Gaussian $X$ the least threshold above which
+$P_{n,t}$ has all zeros real for every real $t$ satisfies
+\[
+ 0<c L^2\le\liminf_{n\to\infty}\frac{T_n}{n}
+       \le\limsup_{n\to\infty}\frac{T_n}{n}\le\ca L^2 .
+\]
+\end{corollary}
+
+Indeed $L_n\uparrow L$, and $\Hy_n$ is relatively closed by continuity
+of polynomial zeros. This proves Conjecture~6.1 of \cite{AA} with the
+parameter range in their defining equation~(2). In \cite{AA} the
+power-sum obstruction gives a linear lower bound when
+$\kappa_3^2/4>\kappa_4/6$. Shmalo \cite[Theorem~6]{Sh} proved the
+linear upper bound, including a bound for the movement of the zeros,
+and asked for the general lower bound in the fourth open problem.
+Our lower bound uses no sign condition on the cumulants. Sharpness
+in Theorem~\ref{th:universal} allows the law to depend on the degree.
+When the right hand side uses $L$ instead of $L_n$ we can reduce
+the upper constant from $56.9476\ldots$ to below $28$. A bounded
+two-point law requires a constant larger than $14.2$. See
+Section~\ref{s:fixed}.
+
+\paragraph{The integer question.}
+The experiments in \cite[Section~6]{AA} use integer parameters.
+Define $T_n^{\mathrm{int}}$ to be the \emph{least positive integer}
+$k$ for which every integer $t\ge k$ belongs to $\Hy_n$. Let $\LP$
+denote the Laguerre--P\'olya class of entire functions that are locally
+uniform limits of real polynomials with only real zeros. Membership
+for a germ at the origin means that it extends to such an entire
+function.
+
+\begin{theorem}[Arithmetic rigidity]\label{th:int}
+Let $K$ be real analytic near zero as in \eqref{eq:K} and $h>0$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $e^{-hK}\in\LP$.
+\item Every positive integer multiple of $h$ is admissible in every
+degree.
+\item Along some sequence $n\to\infty$ there are coprime positive
+integers $k_n,l_n$ such that $h k_n,h l_n\in\Hy_n$ and
+$\max(k_n,l_n)=o(n)$.
+\end{enumerate}
+Consequently $T_n^{\mathrm{int}}=1$ for all $n$ when $e^{-K}\in\LP$,
+and $T_n^{\mathrm{int}}\asymp_K n$ otherwise.
+\end{theorem}
+
+For the consequence, a subsequence with $T_n^{\mathrm{int}}=o(n)$
+would give the consecutive integers $T_n^{\mathrm{int}}$ and
+$T_n^{\mathrm{int}}+1$ in (3). Use Theorem~\ref{th:universal}
+for the upper bound.
+
+A non-Gaussian example with $T_n^{\mathrm{int}}=1$ is
+$X=\sqrt{1-b^2}\,G+b(E-1)$ with independent standard Gaussian $G$,
+mean-one exponential $E$ and $0<b<1$. Here
+\[
+ e^{-K(z)}=e^{-(1-b^2)z^2/2+bz}(1-bz).
+\]
+Even if simplicity is required, all positive integers work.
+Starting with a scaled and translated Hermite polynomial, apply
+$(1-(b/\sqrt t)\partial_x)^t$. Each factor preserves simplicity and
+real-rootedness by strict decrease of the logarithmic derivative
+between successive zeros, with one further zero to the right.
+Thus the distinction between the two parameter ranges persists for
+absolutely continuous laws and simple zeros.
+
+% PART 1
+\subsection{Finite free powers and previous work}
+
+Let $D=\partial_x$. For a monic real polynomial $p$ of degree $n$
+there is a unique $A(z)=1+\sum_{j=1}^n A_j z^j$ such that
+$p=A(D)x^n$. Multiplication of symbols modulo $z^{n+1}$ gives
+finite free addition \cite{AP,MSS}. Its real powers are
+\[
+ p^{\boxplus_n t}=\exp(t\log A(D))x^n
+\]
+with the logarithm taken in this truncated algebra.
+Translate and rescale the roots of a real-rooted $p$ of positive
+variance to have sum zero and sum of squares $n(n-1)$.
+Then $A(z)=1-z^2/2+O(z^3)$, so we may take $K=-\log A$ through
+degree $n$. Equation~\eqref{eq:P} becomes
+\[
+            P_{n,t}(x)=t^{-n/2}p^{\boxplus_n t}(\sqrt t\,x).
+\]
+Theorem~\ref{th:universal} therefore gives a two-sided estimate
+of the last loss of real-rootedness along each power curve.
+The normalization leaves this time unchanged, since translation
+of $p$ by $b$ translates its power by $tb$ and dilation commutes
+with powers. A polynomial whose roots are all equal has real-rooted
+powers at every positive time.
+
+Arizmendi and Perales \cite[Theorem~6.5]{AP} characterized infinite
+divisibility in fixed degree. Their normalized Hermite case
+corresponds to $L_n=0$. Borcea and Shapiro \cite[Section~6 and
+Problem~7.4(c)]{BS} consider the geometry of real powers and their
+interaction with the discriminant. Our estimates locate the final
+threshold and constrain the admissible parameters below it. They
+leave open the description of all the intervening collisions.
+The equivalence of (1) and (2) in Theorem~\ref{th:int} is classical
+Jensen polynomial theory \cite[Theorem~A]{Duran},
+\cite[Theorem~8]{Groe}. Schoenberg's representation
+\cite[Theorems~2.2 and~2.4]{BGKP} describes the corresponding
+probability laws at $h=1$ as convolutions of a Gaussian and a
+finite or countable family of scaled, centered exponentials,
+with either part allowed to be absent. For a fixed function in
+$\LP$, Campbell \cite[Theorems~2.2 and~2.3]{C} treats the associated
+square-weighted zero measures and limiting laws. Campbell and
+Jalowy \cite[Assumption~A and Theorem~2.1]{CJ} allow varying symbols
+with specified product representations and convergent data.
+Here only the germ of $K$ is given.
+In (3) both integer multipliers may tend to infinity, and their
+polynomials are required to be real-rooted only up to the indicated
+degree. The step from (3) to (1) is the rigidity assertion.
+Sections~\ref{s:widths}--\ref{s:isolation} quantify how fast the
+admissible sets contract towards a lattice when one exists.
+
+\paragraph{Proof outline.}
+A short proof of the lower bound uses the time parameter as a
+second complex variable. Bounds at positive times extend to negative
+times by polynomial interpolation. The corresponding Taylor
+polynomials almost multiply to one. Factoring in the time variable
+then bounds every higher coefficient of $K$. A second approach
+controls the number of zeros of those Taylor polynomials. It gives
+the separation theorem and the integrality needed for the arithmetic
+classification. For the upper bound, a weighted shift at a multiple
+root satisfies an inequality that is incompatible with small
+coefficients. A limiting Cauchy transform proves optimality.
+
+\section{A finite test for the lower bound}\label{s:lower}
+
+We write $(n)_k=n(n-1)\cdots(n-k+1)$ and $(n)_0=1$.
+Let $p_t$ denote the Taylor polynomial through degree $n$ of
+$e^{-tK}$, also for complex $t$. Define the associated Jensen polynomial
+\begin{equation}\label{eq:J}
+ J_t(z)=\sum_{k=0}^n\frac{(n)_k}{n^k}[u^k]p_t(u)\,z^k
+       =\prod_{i=1}^n(1-\beta_i z),
+ \qquad \beta_i=\frac{\sqrt t}{n}x_i\quad(t>0),
+\end{equation}
+where $x_i$ are the zeros of $P_{n,t}$. The last identity follows
+by reversing \eqref{eq:P} and scaling. In particular
+\begin{equation}\label{eq:jvar}
+       \sum_i\beta_i=0,\qquad \sum_i\beta_i^2=(1-1/n)t .
+\end{equation}
+When $t\in\Hy_n$ all $\beta_i$ are real.
+
+\begin{proposition}\label{pr:grid}
+Suppose $m>0$ and all $m(1+j/n)$, $0\le j\le n$, are admissible
+in degree $n$. Then $nL_n^2\le C m$ with an absolute $C$.
+\end{proposition}
+
+\begin{proof}
+Set $R=\sqrt{n/m}$ and
+\[
+ H(s,z)=p_{ms}(Rz)=\sum_{k=0}^n h_k(s)z^k .
+\]
+The $h_k$ are polynomials of degree at most $n$. At each grid point
+$s=1+j/n$ we have
+\[
+ \sum_k |h_k(s)|
+ \le \frac{n^n}{n!}\prod_i(1+R|\beta_i|)
+ \le e^n\exp\!\left(R\sqrt{n\sum_i\beta_i^2}\right)
+ \le e^{(1+\sqrt2)n}
+\]
+by \eqref{eq:J}--\eqref{eq:jvar}. For $|s|\le1$ the absolute value
+of the $j$-th Lagrange basis polynomial at $s$ is at most
+$(3n)^n/(j!(n-j)!)$. The sum is at most $(6e)^n$, so
+$\sum_k |h_k(s)|\le B^n$ on that disk, for instance with $B=256$.
+
+The coefficients of $H(s,z)H(-s,z)-1$ through degree $n$ vanish
+by the exponential identity. Thus for $|s|\le1$ and
+$|z|\le d=1/(2B^2)$ we have
+\[
+      |H(s,z)H(-s,z)-1|\le d^{n+1} B^{2n}<1 .
+\]
+Fix such a $z$ and factor the polynomial $s\mapsto H(s,z)$,
+which has constant term one. All its zeros lie outside the unit
+disk and its degree is at most $n$, so its linear coefficient has
+absolute value at most $n$. This coefficient is exactly
+$-m\sum_{k=2}^n [u^k]K(u)\,(Rz)^k$. Cauchy's inequality gives
+\[
+       |a_k|\le k\frac{n}{m}(Rd)^{-k}
+                =k d^{-k}R^{2-k}\qquad(3\le k\le n).
+\]
+Since $k^{1/(k-2)}\le3$ and $k/(k-2)\le3$, it follows that
+$L_n\le3d^{-3}/R$.
+\end{proof}
+
+Applying the proposition for all $m>T_n$ proves the lower bound in
+\eqref{eq:T}. We next give a much smaller numerical loss and
+information about isolated admissible parameters.
+
+% PART 2
+\section{Zeros of the Taylor polynomials}\label{s:zeros}
+
+Let $N_t(w,r)$ count the zeros of $p_t$ in $|z-w|<r$, with
+multiplicity. These zeros need not be real. Put $N_t(r)=N_t(0,r)$.
+
+\begin{lemma}\label{l:growth}
+For every $t\in\Hy_n$ one has
+\[
+        |p_t(z)|\le \exp(e^2t|z|^2).
+\]
+If $L_n=1$, put $R=8e^2$ and $D_0=e^2 R^2$. Then
+\begin{equation}\label{eq:count}
+           1\le N_t(R)\le N_t(4R)\le100D_0t .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Using $|1-u|^2\le \exp(-2\re u+|u|^2)$ and
+\eqref{eq:jvar} gives $|J_t(z)|\le \exp(t|z|^2/2)$. Cauchy's
+estimate at radius $\sqrt{k/t}$ gives
+$|[z^k]J_t|\le (et/k)^{k/2}$. For $1\le k\le n$,
+$n^k/(n)_k\le k^k/k!$ by comparing the individual factors.
+Since $k!\ge(k/e)^k$,
+\[
+       |[z^k]p_t|\le \frac{(e\sqrt t)^k}{\sqrt{k!}} .
+\]
+The linear coefficient vanishes. With $x=e^2 t |z|^2$,
+Cauchy--Schwarz gives
+\[
+ |p_t(z)-1|\le\left(\sum_{k\ge2}2^{-k}
+               \sum_{k\ge2}\frac{(2x)^k}{k!}\right)^{1/2}
+   =\sqrt{(e^{2x}-1-2x)/2}\ \le e^x-1 .
+\]
+For the last inequality differentiate the difference of the squares,
+which has derivative $(e^x-1)^2$.
+
+The upper bound in \eqref{eq:count} follows by Jensen's formula at
+$8R$, since $p_t(0)=1$ and $64/\log 2<100$.
+If $N_t(R)=0$, the analytic logarithm $g$ with $g(0)=0$ has real
+part at most $D_0t$ on $|z|<R$. Its coefficient of degree $k\ge1$
+has modulus at most $2D_0t/R^k$. Indeed on every smaller circle
+take the Fourier coefficient of $D_0t-\re g$, which is bounded
+by its mean $D_0t$, and increase the radius to $R$.
+Through degree $n$ we have $g=-tK$. Choose $k\ge3$ with
+$|a_k|=1$. This would imply $R^{k-2}\le 2e^2 k$, contrary to
+the choice of $R$.
+\end{proof}
+
+\begin{lemma}[A common circle]\label{l:ring}
+For $a,b\in\Hy_n$ and any $R>0$ there is $r\in[R,2R]$ such that
+\begin{equation}\label{eq:ring}
+         \min_{|z|=r}|p_a(z)p_b(z)|
+                 \ge\exp(-400e^2R^2(a+b)).
+\end{equation}
+More generally, given a fixed $w\in\C$ and $0<r_1<r_2$, a circle
+$|z-w|=r$ with $r_1\le r\le r_2$ satisfies the same bound with
+$400e^2R^2$ replaced by a constant depending on $w,r_1,r_2$.
+\end{lemma}
+\begin{proof}
+Write $p=p_a p_b$, $H=e^2R^2(a+b)$ and take the zeros $\zeta$
+of $p$ in $|z|<4R$. Their number is at most $100H$ by the same
+Jensen bound. Remove the Blaschke factors
+\[
+             B_\zeta(z)=\frac{4R(z-\zeta)}{16R^2-\bar\zeta z}.
+\]
+The quotient $g$ has no zeros in that disk, satisfies $|g(0)|\ge1$
+and has modulus at most $e^{16H}$ by the maximum principle.
+Harnack's inequality for $16H-\log|g|$ gives
+$\log|g|\ge-32H$ on $|z|\le2R$. On $|z|=r\le2R$,
+$|B_\zeta(z)|\ge |r-|\zeta||/(6R)$. The mean over $[R,2R]$ of
+$\log(6R/|r-|\zeta||)$ is at most $1+\log12$ since it is largest
+when $|\zeta|$ is the midpoint. Summing and choosing a radius at
+which the sum is at most its mean proves \eqref{eq:ring}, as
+$32+100(1+\log12)<400$.
+For the general circle take $2R>|w|+r_2$, use
+$|r-|\zeta-w||$ for the lower bound on $|z-\zeta|$ and average
+over $[r_1,r_2]$. The resulting logarithmic integral is bounded
+uniformly in $\zeta$.
+\end{proof}
+
+\paragraph{Comparing two parameters.}
+The combination
+\[
+                 W=b p_a' p_b-a p_a p_b'
+\]
+vanishes to order at least $n$ at zero since its two terms agree
+through degree $n-1$ by the definition of $p_t$. On $|z|\le4R$,
+Cauchy's derivative bound with radius $R$ gives
+\[
+           |W(z)|\le\frac{a+b}{R}\exp(25e^2 R^2(a+b)).
+\]
+On $|z|\le2R$ one gains an additional factor $2^{-n}$ by the
+maximum principle for $W(z)/z^n$. Divide by $p_a p_b$ on
+the circle from Lemma~\ref{l:ring} and integrate. The argument
+principle gives
+\begin{equation}\label{eq:W}
+ |b N_a(r)-a N_b(r)|
+ \le 2(a+b)\,2^{-n}\exp(425e^2R^2(a+b)).
+\end{equation}
+Likewise, for fixed $w,r_1,r_2$ there is a circle in the indicated
+range, free of zeros of both polynomials, on which the counts satisfy
+\begin{equation}\label{eq:W-local}
+ |b N_a(w,r)-a N_b(w,r)|\le C(a+b)2^{-n} e^{C(a+b)} .
+\end{equation}
+In particular the argument works far from the disk of convergence
+of $K$.
+
+\begin{lemma}[Comparison on a growing disk]\label{l:comparison}
+Fix $w\in\C$ and $0<r_1<r_2$. For $a,b\in\Hy_n$, set $A=a+b$.
+There are positive constants $c,C$ depending only on $w,r_1,r_2$
+such that if $A\le c n$ then some $r\in[r_1,r_2]$ satisfies
+\begin{equation}\label{e:cmp}
+    |b N_a(w,r)-a N_b(w,r)|\le A(C A/n)^{n/2}.
+\end{equation}
+Neither polynomial has a zero on this circle.
+\end{lemma}
+\begin{proof}
+Take $R>|w|+r_2$ and $U=\sqrt{n/(8e^2A)}$.
+For small enough $c$ we have $U\ge R$. Cauchy's estimate with
+radius $U$ and Lemma~\ref{l:growth} give
+$|W|\le(A/U)e^{4e^2 A U^2}$ on $|z|\le U$. Hence on $|z|\le R$,
+\[
+          |W|\le(A/U)e^{n/2}(R/U)^n .
+\]
+On the circle from Lemma~\ref{l:ring}, integrate $W/(p_ap_b)$
+to obtain the bound $A(r/U)e^{n/2+C_1 A}(R/U)^n$ on the left of
+\eqref{e:cmp}. Enlarge $C$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sep}]
+If $L_n>0$, replacing $K(z)$ by $L_n^2 K(z/L_n)$ and $t$ by
+$t/L_n^2$ leaves \eqref{eq:P} unchanged. Thus suppose $L_n=1$
+and take $R,D_0$ from Lemma~\ref{l:growth}. Set
+\[
+           c_0=\frac1{5000D_0},\qquad c_1=\frac1{200D_0}.
+\]
+For $a<b\le c_0 n$ in $\Hy_n$, \eqref{eq:count} gives $n\ge50$.
+From \eqref{eq:W} and $\log2-850/5000>1/2$ we get
+\[
+             |N_a(r)-(a/b)N_b(r)|\le4e^{-n/2}.
+\]
+If the counts are equal, they are positive, giving the first
+alternative in \eqref{eq:separation}. Otherwise
+$1\le 4e^{-n/2}+100D_0(b-a)$, giving the second.
+Starting at the least admissible parameter in this range, cover
+the points within $4c_0 n e^{-n/2}$ to its right. Any remaining
+point lies at least $c_1$ to its right. Iterating gives the cover,
+using closedness and the positive lower bound in \eqref{eq:count}.
+\end{proof}
+
+In particular $c=c_0/2$ works in \eqref{eq:T}. Indeed if $n<50$
+there are no admissible parameters in $(0,c_0 n]$ for $L_n=1$.
+Otherwise an admissible interval $[c_0 n/2,c_0 n]$ would contain
+two points at distance strictly between $4c_0 n e^{-n/2}$ and
+$\min(c_0 n/2,c_1)$, contrary to \eqref{eq:separation}.
+
+
+\begin{corollary}[A test with two times]\label{co:two}
+If $t>0$ and both $t$ and $\sqrt2\,t$ are admissible, then
+$\sqrt2\,t>c_0nL_n^2$.
+\end{corollary}
+\begin{proof}
+Assume otherwise and rescale to $L_n=1$. Write $a=t$, $b=\sqrt2\,t$.
+As above, $n\ge50$ and the positive integer counts on the common
+circle are each at most $n/50$. Then
+$|\sqrt2 N_a-N_b|\le4\sqrt2 e^{-n/2}$. Multiplying by
+$\sqrt2 N_a+N_b\le (1+\sqrt2)n/50$ gives
+$|2N_a^2-N_b^2|<1$, which contradicts irrationality.
+\end{proof}
+% PART 3
+\section{A disk test for real zeros}\label{s:upper}
+
+Put $\ra=(2^{1/3}-1)^{3/2}$, so that $\ca=\ra^{-2}$.
+We prove a more general test. Take any $\ell>0$ and write
+$B(z)=\ell^2K(z/\ell)$ through degree $n$. In the next lemma one can
+use any analytic completion of this finite list.
+\begin{lemma}\label{l:disk}
+If $B$ is analytic on a neighborhood of $|z|\le q$, where $q>0$,
+and $\re B''\ge m>0$ there, a multiple root implies
+\[
+                 t\le\frac{d_n\ell^2}{q^2m}.
+\]
+Thus the bound on the right also holds for $T_n$.
+\end{lemma}
+\begin{proof}
+Set $s=\sqrt{n/t}$, $r=s\ell$, $D=\partial_Z/n$,
+$Q(Z)=n^{-n/2}P_{n,t}(\sqrt n Z)$ and $A(z)=K'(sz)/s$.
+Let $w_k^2=(n)_k/n^k$, with $(n)_k$ the falling factorial, and put
+$V_k=D^{k+1}Q/w_{k+1}$ for $0\le k<n$. The weighted shift
+$S_{k-1,k}=\sqrt{1-k/n}$ for $1\le k<n$, with other entries zero,
+satisfies
+\begin{equation}\label{e:jet}
+ (ZI-S^*-A(S))V=Q e_0,\qquad
+ S^*S-SS^*=I/n-e_0e_0^* .
+\end{equation}
+Indeed $Q=\exp\{-tK(sD)\}Z^n$ and $[D,Z]=1/n$ give
+$ZDQ=Q+A(D)DQ$. Apply $D^k$, move $(k/n)D^kQ$ to the right
+and divide by $w_{k+1}$. The last coordinate of $V$ is a nonzero
+constant.
+
+At a multiple root take the unit vector $v$ in the direction of
+$\operatorname{diag}(h^k)V$ for any $h>0$. Then $v_0=0$ and
+\[
+      (h^2S^*+A_h(S))v=hZv,\qquad A_h(z)=hA(z/h).
+\]
+Write $\alpha(M)=\|(I-vv^*)Mv\|$ and $\zeta=v^*Sv$. The commutator
+gives
+\[
+ \alpha(S)^2-\alpha(S^*)^2=1/n,\quad
+ \alpha(S)\le\rho:=\sqrt{\tfrac{n-1}n},\quad
+ \alpha(S^*)\le\eta\alpha(S),\quad \eta=\sqrt{\tfrac{n-2}{n-1}} .
+\]
+Take $h=r\rho/q$. Using the analytic completion,
+$A_h(z)=(h/r)B'(rz/h)$ through degree $n-1$. Higher terms do not
+affect $A_h(S)$. On $|z|\le\rho$ the divided difference
+\[
+ H(z)=\int_0^1 B''\big((r/h)((1-\tau)\zeta+\tau z)\big)\,\dd\tau
+\]
+has real part at least $m$. Consequently $\re H(S)\succeq mI$,
+where the real part means the Hermitian part. Indeed
+$U=e^{-i\theta}S/\rho$ is a nilpotent contraction, so
+\[
+ (I-U^*)^{-1}(I-U^*U)(I-U)^{-1}
+ = I+\sum_{j=1}^{n-1}(U^j+(U^*)^j)\succeq0.
+\]
+The normalized circular mean of this kernel is $I$. Multiplying
+it by $\re H(\rho e^{i\theta})$ and averaging gives $\re H(S)$.
+
+With $w=(S-\zeta I)v$ we obtain
+\[
+ m\|w\|^2\le\re(w^*H(S)w)=\re(w^*A_h(S)v)
+   \le h^2\|w\|\alpha(S^*).
+\]
+As $\|w\|=\alpha(S)>0$, this gives $m\le h^2\eta$.
+Now $n\rho^2\eta=d_n$. Above the resulting bound on $t$ there are
+no collisions and all roots stay real by continuation from the simple
+Hermite limit at infinity.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:universal}]
+If $L_n>0$ take $\ell=L_n$ and truncate $B$ at degree $n$.
+On $|z|\le q<1$ we can use
+\[
+ m_n(q)=1-\sum_{j=2}^{n-1}j q^{j-1}>2-(1-q)^{-2}.
+\]
+At $q=1-2^{-1/3}$ the right side is positive and its product
+with $q^2$ equals $\ra^2$. The strict inequality gives the upper and simplicity assertions.
+In fact $T_n<\ca d_n L_n^2$ whenever $L_n>0$. To see directly that $T_n>0$, let $k\ge3$
+be the first index with $a_k\ne0$. In $P_{n,t}$ the coefficient
+of $x^{n-k}$ contains the divergent term
+$-(n)_k a_k t^{1-k/2}/k$ in addition to its Hermite value.
+Real roots would all be bounded by $\sqrt{n(n-1)}$ because their
+squared sum is $n(n-1)$. This excludes small $t$. The remaining
+case follows directly from the generating function.
+\end{proof}
+
+In particular $T_n>0$ is an admissible endpoint with a multiple root
+whenever $L_n>0$. This follows from closedness of real-rootedness and openness of
+simple real-rootedness in the monic real family. No monotonicity below the
+endpoint is needed.
+
+A second useful consequence of \eqref{e:jet} is the support estimate
+\begin{equation}\label{e:supp}
+ \max_{P_{n,t}(x)=0}|x|\le 2\sqrt n+nL_n/\sqrt t
+\end{equation}
+for complex as well as real roots. Indeed conjugation by
+$\operatorname{diag}(h^k)$ gives an eigenvalue bound for $Z$ of
+$h+\sum_{j\ge1}(\sqrt{n/t}L_n)^{j-1}h^{-j}$.
+Choose $h=1+\sqrt{n/t}L_n$.
+% PART 4
+\subsection{Optimality over finite coefficient lists}\label{s:sharp}
+Suppose $L<\infty$,
+$s>0$ is fixed, and $t=n/s^2$ is admissible along a subsequence.
+The empirical zero measures of $Q$ have uniformly bounded support by
+\eqref{e:supp}. Every subsequential limit $\mu$ on the real line has
+mean zero, variance one and Cauchy transform $G(Z)=\int (Z-x)^{-1}\dd\mu(x)$ satisfying
+\begin{equation}\label{e:inverse}
+ Z=\phi_s(G(Z)),\qquad
+ \phi_s(g)=1/g+K'(sg)/s
+\end{equation}
+near positive infinity. In fact for each fixed $j$, $D^jQ/Q$ is
+$n^{-j}$ times the sum of the products of $j$ resolvent factors with
+ordered distinct indices. The unrestricted expression tends to
+$G^j$ and repeated indices contribute $O_j(n^{-1})$ at distance at
+least one from support. If $|Z|>M=2+sL$ the absolute value is at
+most $(|Z|-M)^{-j}$. Divide $ZDQ=Q+A(D)DQ$ by $Q$ and pass to the
+limit using geometric domination for $|Z|>M+sL$.
+
+If the positive real inverse branch of $\phi_s$ continues along a
+real interval from positive infinity with no critical point, $G$
+agrees with it in the upper halves of local inverse disks. This
+uses the identity theorem along a finite chain of overlapping disks
+for each compact subinterval. Agreement near infinity starts the
+chain. The centers can be taken real, so overlaps across the real axis
+give open overlaps in the upper half-plane.
+
+Consider
+\[
+ K_0(z)=z^2+z+\log(1-z),\qquad K_0'(z)=2z-z/(1-z).
+\]
+Here $L_n=1$. For $s>\ra$ the map $\phi_s$ goes from $+\infty$ to
+$-\infty$ on $(0,1/s)$, with
+\[
+ \phi_s'(g)=2-g^{-2}-(1-sg)^{-2}
+ \le 2-(1+s^{2/3})^3<0 .
+\]
+The minimum of the two positive terms together is taken at
+$g=1/(s+s^{1/3})$. Hence the positive inverse would agree with $G$
+at a real point to the left of its support, where $G$ is negative.
+This excludes admissibility in all sufficiently large degrees.
+Taking $s\downarrow\ra$ and using the upper bound just proved gives
+\[
+                       T_n(K_0)/n\longrightarrow\ca.
+\]
+
+For each fixed $n$ the list of $K_\lambda(z)=K_0(\lambda z)/\lambda^2$
+through degree $n$ is realizable by a standardized law for all small
+$\lambda>0$. To see this, perturb standard Gaussian measure $\gamma$
+by multiplying it by
+$1+\mathbf1_{[-1,1]}\sum_{j=0}^n b_jx^j$. The prescribed moments
+$k![z^k]\exp K_\lambda(z)$, including moment zero, tend to the
+Gaussian values. The linear system for $b_j$ has the positive definite
+Gram matrix $(\int_{-1}^1 x^{i+j}\dd\gamma)_{0\le i,j\le n}$,
+so $b_j\to0$, preserving positivity. One may even start with
+$\mathbf1_{[-1/\lambda,1/\lambda]}\gamma$ in the same construction
+to get bounded support. Since $L_n=\lambda$ and
+$P_{n,t}(K_\lambda)=P_{n,t/\lambda^2}(K_0)$, the same sharp constant
+is required over bounded laws allowed to depend on the degree. The
+unscaled polynomial at $t=1$ can also be made simple and real-rooted
+by continuity at $\lambda=0$.
+Thus sharpness is retained even for the finite free power curves
+of real-rooted input polynomials. This completes the proof of
+Theorem~\ref{th:universal}.
+% PART 5
+\section{Quantitative bounds for a fixed law}\label{s:fixed}
+Suppose $K$ is the formal classical cumulant generating function of a
+single real random variable $X$ with mean zero, variance one and all
+moments. If $L=0$, all the polynomials are Hermite. If $L=\infty$,
+Lemma~\ref{l:disk} with $\ell=L_n$ gives
+\begin{equation}\label{e:inf}
+                    \limsup_n T_n/(nL_n^2)\le 1 .
+\end{equation}
+Indeed the truncated $B''$ tends uniformly to one on $|z|\le q<1$,
+by dominated convergence using $j q^{j-1}$ and the vanishing of each
+fixed normalized coefficient. Then let $q\uparrow1$. This argument
+also holds for arbitrary formal series with $L=\infty$.
+
+Assume $0<L<\infty$ and set
+\[
+ B(z)=L^2 K(z/L),\qquad
+ B'(z)=z+\sum_{j\ge2} c_jz^j,\qquad |c_j|\le1 .
+\]
+The analytic function $\exp(B(z)/L^2)$ on the open unit disk has the
+formal moment coefficients of $X/L$. Summing its even part on the
+real axis gives finite $\E\cosh(xX/L)$ for $|x|<1$ by monotone
+convergence. Thus the series represents $\E e^{zX/L}$ throughout
+the disk and
+\begin{equation}\label{e:mgf}
+                   \re B(x+iy)\le B(x),\qquad |x+iy|<1.
+\end{equation}
+The same holds after reflection $B(z)\mapsto B(-z)$.
+
+\begin{theorem}\label{t:gap}
+With the full sequence of cumulants of a standardized law,
+\[
+ T_n\le\frac{250000}{6253} d_n L^2<40 d_n L^2.
+\]
+The finite rational certificate in Section~\ref{s:certificate} gives
+the stronger bound $T_n\le (80000/2883) d_n L^2<28d_n L^2$.
+Consequently both corresponding bounds apply asymptotically with
+$nL_n^2$ in the denominator instead of $d_nL^2$.
+\end{theorem}
+\begin{proof}[Hand proof of the first bound]
+For each $\sigma=\pm1$ put $(a,b,c)=(\sigma c_2,c_3,\sigma c_4)$.
+Apply \eqref{e:mgf} to $B(\sigma z)$ at $z=(1+i)/2$. Multiplying
+the difference by eight yields
+\[
+ 0\le 1+a+\tfrac58 b+\tfrac14 c+
+ \sum_{k\ge6}\frac8k\big(2^{-k}-\re((1+i)/2)^k\big)\sigma^k c_{k-1}.
+\]
+The absolute tail is smaller than $13/64$. Indeed the absolute
+coefficient sum from $k=6$ through 20 is $6662135/33030144$ and the
+rest is at most
+$\frac8{21}(2^{-20}+(71/100)^{21}/(1-71/100))<1/1000$.
+It follows that
+\begin{equation}\label{e:b}
+ b\ge -29/40-(8/5)(1+a)+(2/5)(1-c).
+\end{equation}
+Take $q=13/50$, $u=|\cos\theta|$ and
+$\sigma=\operatorname{sgn}(\cos\theta)$, with either choice at zero.
+In $\re B''(qe^{i\theta})$ the terms of degrees one through three sum to
+\[
+ P=2qau+3q^2b(2u^2-1)+4q^3c(4u^3-3u).
+\]
+For $u\ge1/\sqrt2$, \eqref{e:b} and $4u^3-3u\le 2u^2-1\le u$ give
+\[
+ P\ge P_0(u):=-2qu-\tfrac{87}{40}q^2(2u^2-1)+4q^3(4u^3-3u).
+\]
+The coefficients of $1+a$ and $1-c$ in the difference are nonnegative
+because $2q\ge24q^2/5$ and $6q^2/5\ge4q^3$. The convex quadratic
+$P_0'$ is negative at zero and one. For $u\le1/\sqrt2$ we have
+$P\ge -3q^2-1/6-4q^3>P_0(1)$ from $2qu-6q^2u^2\le1/6$.
+Thus the harmonic minimum principle gives throughout the disk
+\[
+ \re B''\ge 1+P_0(1)-\big((1-q)^{-2}-1-2q-3q^2-4q^3\big)
+ =\frac{253420741}{684500000}>\frac{37}{100}.
+\]
+Apply Lemma~\ref{l:disk} with $\ell=L$, then use $L_n\uparrow L$.
+\end{proof}
+
+\subsection{A rational certificate}\label{s:certificate}
+Here $q=31/100$. Write $C_j(\cos\theta)=\cos(j\theta)$ for the
+Chebyshev polynomials. Use the four points
+\[
+ (x_\ell,y_\ell)=\frac1{100}(35,79),\quad
+ \frac1{100}(51,69),\quad\frac1{100}(63,55),\quad
+ \frac1{100}(70,38),
+\]
+listed in order. Put
+\[
+ A_{\ell j}=\frac{2(x_\ell^{j+1}-\re(x_\ell+iy_\ell)^{j+1})}
+                      {(j+1)y_\ell^2},\qquad
+ d_j(u)=j q^{j-1} C_{j-1}(u).
+\]
+For $u=|\cos\theta|$ and the choice of sign in the preceding proof,
+write $\tilde c_j=\sigma^{j+1}c_j$. We have
+$1+\sum_{j\ge2}A_{\ell j}\tilde c_j\ge0$ by \eqref{e:mgf}, and
+$\re B''(qe^{i\theta})=1+\sum_{j\ge2}d_j(u)\tilde c_j$.
+Hence $\re B''(qe^{i\theta})\ge 1-\mathcal E(u)$ for
+\begin{equation}\label{e:cert}
+ \mathcal E(u)=\sum_\ell v_\ell(u)+
+    \sum_{j\ge2}\left|d_j(u)-\sum_\ell v_\ell(u)A_{\ell j}\right| ,
+\end{equation}
+where the nonnegative weights $v_\ell$ interpolate the following
+rows linearly.
+\[
+\begin{array}{c|rrrr}
+ 100u&1000 v_1&1000 v_2&1000 v_3&1000 v_4\\\hline
+ 0&0&0&0&0\\
+ 70&0&0&0&0\\
+ 85&92&117&57&0\\
+ 93&92&116&105&24\\
+ 100&81&120&116&70
+\end{array}
+\]
+Here are the finite checks and error bounds. At each $u=i/100$,
+$0\le i\le100$, the expression \eqref{e:cert} through $j=40$
+is less than $620/1000$. This is a rational check using the following
+pseudocode, with a complete implementation in \texttt{appell\_check.py}.
+\begin{verbatim}
+for i from 0 to 100:
+    u = i/100
+    v = interpolate(table, i)/1000
+    loss = sum(v)
+    prev, cur = 1, u
+    for j from 2 to 40:
+        loss += abs(j*q^(j-1)*cur - dot(v, A[:,j]))
+        prev, cur = cur, 2*u*cur - prev
+    assert loss < 620/1000
+\end{verbatim}
+Between the mesh points, linear interpolation of every $d_j$ changes
+the sum by less than
+\[
+ \frac1{80000}\sum_{j=2}^{40} j q^{j-1}(j-1)^4<1/1000.
+\]
+Indeed $\|C_k''\|_\infty\le k^4$ on $[-1,1]$ by differentiating
+$C_k'=k\sum_{i=0}^{k-1} C_{|k-1-2i|}$, which also gives
+$\|C_k'\|_\infty\le k^2$. The weights are already affine on each mesh
+interval, so convexity of absolute value bounds the interpolated
+sum by the larger endpoint value. Finally $\sum v_\ell<2/5$ and
+$|x_\ell+iy_\ell|<87/100$. Thus the tail past 40 is at most
+\[
+ \sum_{j\ge41} j q^{j-1}+
+ \frac{(2/5)\cdot 2}{42(38/100)^2}
+ \left(\frac{(7/10)^{42}}{1-7/10}
+        +\frac{(87/100)^{42}}{1-87/100}\right)<\frac3{1000}.
+\]
+This proves $\mathcal E<624/1000$ and in particular
+$\re B''>3/8$ on the closed disk. Lemma~\ref{l:disk} proves
+the second assertion of Theorem~\ref{t:gap}.
+
+\subsection{A bounded law with a large threshold}
+\begin{proposition}\label{p:bern}
+Let $X$ take the values $3/\sqrt{35}$ and $-\sqrt{35}/3$ with
+probabilities $35/44$ and $9/44$, respectively. Then $L_n=L=13/\sqrt{315}$
+for every $n\ge3$. If $\tau>2$ solves $35(\tau-2)e^\tau=9(\tau+2)$,
+then
+\[
+ \liminf_{n\to\infty}\frac{T_n}{nL_n^2}
+   \ \ge\ \frac4{L^2(\tau^2-4)}
+   =14.27845\ldots>14.2 .
+\]
+\end{proposition}
+\begin{proof}
+Put $A=44/\sqrt{315}$, $p=9/44$, $\lambda=13/\sqrt{315}$.
+The support is $\{pA,-(1-p)A\}$ and the mean and variance are
+zero and one. We have
+\[
+ K'(z)=pA-\frac{A}{1+(35/9)e^{Az}},\qquad
+ K''=1-2\lambda K'-(K')^2 .
+\]
+Let $b_j=[z^j]K'/\lambda^{j-1}$. Then $b_1=1$ and
+\[
+ (j+1)b_{j+1}=-2b_j-\lambda^{-2}\sum_{i=1}^{j-1}b_i b_{j-i}.
+\]
+For $2\le j\le6$ the values are
+$-1,23/507,461/507,-330013/428415,-359837/1285245$.
+
+The poles of $K'$ are
+$z_\ell=(-\log(35/9)+(2\ell+1)i\pi)/A$, $\ell\in\mathbb Z$,
+each of residue one. For $j\ge1$ we have
+$[z^j]K'=-\sum_\ell z_\ell^{-j-1}$. Indeed integrate
+$K'(z)z^{-j-1}$ around the square of half-width $2\pi N/A$.
+On the horizontal sides the exponential is positive real and on
+the vertical sides its modulus is either very small or very large,
+so the integral is $O(N^{-j})$ as $N\to\infty$. For the nearest
+pair, $|z_\ell|^{-1}<29/40$ using $\pi>3.14$ and
+$\log(35/9)>1.355$. The latter follows from the first five terms
+of the series for $2\operatorname{arctanh}(13/22)$. The remaining
+pairs have reciprocal modulus at most $(4/5)/(2i+1)$ for $i\ge1$.
+At $j=7$ the sum of the absolute values is bounded by
+\[
+ 2(29/40)^8+2(4/5)^8(3^{-8}+3^{-7}/14)<(169/315)^3=\lambda^6
+\]
+by the integral test. All reciprocal moduli are less than $\lambda$,
+which extends the bound to $j>7$. This proves the claim about $L_n$.
+
+Put $M=\max_{u>0}u^2 K''(u)$. For $s^2>M$, the map $\phi_s$ in
+\eqref{e:inverse} decreases with strictly negative derivative from
+$+\infty$ to $B=pA/s$ on the positive half-line. Its real inverse
+would agree with the Cauchy transform of an admissible subsequential
+limit on $(B,\infty)$ by the inverse-disk argument. This forces
+$\mu((B,\infty))=0$ by Stieltjes inversion. Equivalently, integrate
+$-\operatorname{Im}G(x+iy)$ on compact subintervals as $y\downarrow0$
+and use the positive Poisson kernel. Since
+\[
+  (\phi_s(g)-B)g=1-\frac{Ag}{s(1+(35/9)e^{Asg})}\longrightarrow1 ,
+\]
+we obtain $\lim_{x\downarrow B}(x-B)G(x)=1$. By dominated
+convergence this equals the mass at $B$, impossible for a law of
+variance one. Consequently the liminf in the proposition is at least
+$1/(L^2M)$.
+
+With $v=Au$ and $z=(9/35)e^{-v}$ we maximize
+$v^2 z/(1+z)^2$. Its unique critical point $\tau>0$ is given by
+$z=(v-2)/(v+2)$, so $\tau>2$ and $M=(\tau^2-4)/4$.
+The inequality $\tau<2127/1000$ follows by using the Taylor sum
+of $e^v$ through degree ten as a lower bound at $v=2127/1000$.
+This gives the strict numerical bound.
+\end{proof}
+
+The exact best constant over fixed laws remains undetermined by
+these arguments.
+% PART 6
+\section{What a sublinear admissible parameter implies}\label{s:limit}
+
+In the rest of the paper $K$ is analytic near zero.
+The next observation identifies the measure that will account for
+the zeros in the arithmetic result. Write $a_2=1$ and
+$G_\mu(w)=\int(w-x)^{-1}\dd\mu(x)$.
+
+\begin{lemma}\label{l:moment}
+If $t=t_n\in\Hy_n$ along a subsequence $n\to\infty$ and $t/n\to0$,
+there is a compactly supported probability measure $\rho$ on $\R$
+such that
+\begin{equation}\label{eq:rho}
+ \int x^j\dd\rho(x)=a_{j+2}\quad(j\ge0),\qquad
+ G_\rho(w)=K'(1/w)\quad\text{near infinity}.
+\end{equation}
+In fact $t^{-1}\sum_i\beta_i^2\delta_{\beta_i}\to\rho$ in moments
+and weakly, with $\beta_i$ as in \eqref{eq:J}.
+\end{lemma}
+\begin{proof}
+Work with formal series and write $D_z=z\partial_z$. Set
+\[
+ H=-\frac{D_z J_t}{tJ_t}
+    =\frac1t\sum_{j\ge2}z^j\sum_i\beta_i^j .
+\]
+The missing first coefficient is zero by \eqref{eq:jvar}.
+Through degree $n$ one has
+\begin{align}
+ H&=\sum_{j=2}^n a_j z^j U_j,\qquad U_0=1,\label{eq:H}\\
+ U_{j+1}&=(1-j/n+(t/n)H)U_j-\frac1n D_z U_j .\label{eq:U}
+\end{align}
+Indeed $D_z p_t=-t zK' p_t$ through degree $n$. On multiplying
+the coefficient of $z^k$ by $(n)_k/n^k$, the term $z^j p_t$
+becomes $z^j\prod_{l=0}^{j-1}(1-(D_z+l)/n)J_t$ to this order.
+Dividing the product by $J_t$ gives $U_j$ and the recursion.
+If $t/n\to\lambda\in[0,\infty)$, coefficientwise induction gives
+\begin{equation}\label{eq:Hlim}
+     H\longrightarrow H_\lambda,\qquad
+     H_\lambda(z)=z(1+\lambda H_\lambda(z))
+          K'\bigl(z(1+\lambda H_\lambda(z))\bigr).
+\end{equation}
+In fact the coefficient of degree $k$ in \eqref{eq:H} uses those
+of $H$ only through degree $k-2$, and for each fixed $j$ the limit
+of $U_j$ is $(1+\lambda H_\lambda)^j$.
+When $\lambda=0$ the limit is $zK'(z)$, giving the claimed
+moment convergence. The measures are positive with masses
+$1-1/n$ by \eqref{eq:jvar}. Bounded second moments give tightness,
+and the higher even moment bounds give convergence of every moment
+along a weakly convergent subsequence. Analyticity bounds the
+limiting even moments exponentially, hence the limiting measure is
+compactly supported and uniquely determined. This proves the lemma.
+\end{proof}
+
+\paragraph{Proportional growth.}
+For completeness, consider the second question in the conclusion
+of \cite{AA} in the real-rooted range. If $t/n\to\lambda>0$
+along admissible parameters, the empirical measures of the zeros
+of $P_{n,t}$ divided by $\sqrt n$ converge in moments and weakly
+to a compactly supported probability $\mu_\lambda$ with
+\begin{equation}\label{eq:R}
+      G_{\mu_\lambda}^{-1}(u)=\frac1u+\sqrt\lambda\,K'(u/\sqrt\lambda)
+                      \qquad\text{near }u=0 .
+\end{equation}
+Indeed the ordinary moment generating series tend coefficientwise
+to $M(z)=1+\lambda H_\lambda(z/\sqrt\lambda)$ by
+\eqref{eq:J} and \eqref{eq:Hlim}. The implicit equation is analytic
+near zero by the implicit function theorem, so the same compactness
+argument applies. Substitution of $G(w)=M(1/w)/w$ gives
+\eqref{eq:R}. In particular this applies for every
+$\lambda>\ca L^2$ by Theorem~\ref{th:universal}. The term after $1/u$
+in \eqref{eq:R} is the free $R$-transform. Thus whenever
+$0<\lambda_1\le\lambda_2$ both arise in this way,
+\[
+ \mu_{\lambda_2}
+ = D_{\sqrt{\lambda_1/\lambda_2}}
+      \bigl(\mu_{\lambda_1}^{\boxplus\,\lambda_2/\lambda_1}\bigr),
+\]
+by the scaling and power rules for the $R$-transform \cite{C,AP},
+where $D_c$ denotes dilation by $c$. This computation makes no
+assertion about the distribution of nonreal zeros.
+
+% PART 7
+\section{Arithmetic rigidity}\label{s:arithmetic}
+
+We prove a version allowing parameters off a fixed lattice.
+For a nonzero analytic function we count zeros with multiplicity.
+
+\begin{theorem}\label{th:rigid}
+Suppose along a sequence of degrees $n\to\infty$ there are
+$a=a_n,b=b_n\in\Hy_n$ with $A=a+b=o(n)$ and integers $u_n,v_n$ such that
+\begin{equation}\label{e:size}
+  u_na+v_nb\longrightarrow h>0,\qquad
+  \limsup_n\frac{\log(1+|u_n|+|v_n|)}{n\log(n/A)}<\frac12 .
+\end{equation}
+Then $e^{-hK}\in\LP$. The strict inequality matters, as shown in
+Section~\ref{s:sharpmult}.
+\end{theorem}
+\begin{proof}
+If $K$ is quadratic the conclusion is immediate. Otherwise $L_n$
+is bounded below by a positive constant for large $n$. The change
+of scale in the proof of Theorem~\ref{th:sep} and
+\eqref{eq:count} bound $a,b$ away from zero.
+
+\paragraph{An integer-valued limit.}
+For each $n$ put
+\[
+                \nu_n=\frac{h}{a}\sum_{p_a(\zeta)=0}\delta_\zeta
+\]
+on $\C$. The growth bound of Lemma~\ref{l:growth} and Jensen's
+formula give $\nu_n(\{|z|\le R\})\le C h R^2$ for all $R>0$,
+with an absolute $C$. Pass to a subsequence converging vaguely to
+a locally finite positive measure $\nu$.
+There is a fixed disk about zero containing no zeros of $p_a$
+for large $n$. Indeed, choose $r>0$ so $K$ is analytic near
+$|z|\le 2r$. The Taylor remainder on $|z|\le r$ is at most
+$2^{-n}e^{O(a)}$, and $|e^{-aK}|\ge e^{-O(a)}$ there. In particular
+the branch of the logarithm vanishing at zero satisfies
+\begin{equation}\label{eq:small}
+          (h/a)\log p_a\longrightarrow -hK
+                    \quad\text{uniformly on } |z|\le r.
+\end{equation}
+
+Every bounded open disk $D$ whose boundary has zero $\nu$-mass
+satisfies $\nu(D)\in\{0,1,\ldots\}$. To prove this, take a small
+fixed interval of radii around the radius of $D$, centered at the
+same point $w$. By Lemma~\ref{l:comparison} one can choose a radius
+$r_n$ in that interval for which, writing $N_t=N_t(w,r_n)$,
+\[
+ \left|\frac h a N_a-(u_n N_a+v_n N_b)\right|
+ \le |h-u_na-v_nb|\frac{N_a}{a}
+       +\frac{|v_n|}{a}\,A(CA/n)^{n/2}
+ \longrightarrow0 .
+\]
+Here $N_a/a$ is bounded by the local mass bound. For the second
+term, \eqref{e:size} leaves an exponent at most
+$-\delta n\log(n/A)+O(n)$ for some $\delta>0$. Choose the two
+end circles to have zero $\nu$-mass. Vague convergence on the
+two disks then bounds the distance of $\nu(D)$ from the integers
+by the limiting mass between the circles. Shrinking the interval
+proves the assertion. At every support point, arbitrarily small
+such disks have positive integer mass. By continuity from above
+each support point is an atom of positive integer mass. Thus $\nu$
+is a locally finite sum of point masses with integer weights.
+
+\paragraph{Extension of the germ.}
+Fix $R>r$ with $\nu(\{|z|=R\})=0$ and factor $p_a=Q_n g_n$,
+where $Q_n$ is the product of $1-z/\zeta$ over its zeros in
+$|z|<R$. The quotient $g_n$ is zero-free there. On $|z|=2R$
+we have $|Q_n|\ge1$, so $|g_n|\le e^{4e^2aR^2}$ on that disk.
+The functions $(h/a)\log g_n$, normalized to vanish at zero,
+are thus a normal family on $|z|<R$ by the real-part coefficient
+bound used in Lemma~\ref{l:growth}. Let $g$ be a subsequential
+limit there. On $|z|<r/2$ the other factor satisfies
+\[
+      \frac h a\log Q_n(z)
+       \longrightarrow \sum_{|\zeta|<R}\nu\{\zeta\}\log(1-z/\zeta),
+\]
+by vague convergence, since the zeros stay away from zero.
+By \eqref{eq:small}, the function
+\[
+               e^{g(z)}
+                   \prod_{|\zeta|<R}(1-z/\zeta)^{\nu\{\zeta\}}
+\]
+extends $e^{-hK}$ to $|z|<R$. These extensions agree on overlaps.
+As $R$ can be arbitrarily large they give an entire function $F$.
+
+\paragraph{Reality of zeros and the Gaussian factor.}
+Lemma~\ref{l:moment} gives, near infinity,
+\begin{equation}\label{eq:hd}
+           -\frac{F'(1/w)}{F(1/w)}=h G_\rho(w).
+\end{equation}
+The identity extends meromorphically on both half-planes. The
+right hand side is holomorphic there, so every zero of $F$ is
+real. By Stieltjes inversion, $\rho$ off zero is supported at
+$x=1/\zeta$ where $F(\zeta)=0$, since the left side is real
+analytic on the intervening real intervals. The residue at $1/\zeta$
+is $m_\zeta/\zeta^2$, with $m_\zeta$ the multiplicity. Hence
+$\rho\{1/\zeta\}=m_\zeta/(h\zeta^2)$. In particular
+$\sum_\zeta m_\zeta/\zeta^2\le h$. Integrating \eqref{eq:hd}
+near zero in the variable $z=1/w$ gives
+\begin{equation}\label{eq:LP}
+       F(z)=\exp(-h\rho\{0\}z^2/2)
+              \prod_{\zeta}\bigl((1-z/\zeta)e^{z/\zeta}\bigr)^{m_\zeta}.
+\end{equation}
+The product converges locally uniformly by the square summability
+just proved, so the identity holds globally. This is a function in
+$\LP$, as can also be seen by approximating the linear and negative
+quadratic exponentials in finite subproducts by their binomial
+limits with real zeros.
+\end{proof}
+
+% PART 8
+\begin{proof}[Proof of Theorem~\ref{th:int}]
+If $e^{-hK}\in\LP$, then every positive integer power has this
+property. For any real polynomial $B$ with only real zeros,
+$B(D)$ preserves real-rootedness up to the zero polynomial. Indeed
+factor $B$ and apply Rolle's theorem and the logarithmic derivative
+test to each factor. Approximate $e^{-thK}$ for $t\in\N$ by such
+polynomials. Local uniform convergence implies convergence of
+each coefficient, so applying the operators to $x^n$ and scaling
+gives (2). Condition (2) implies (3) by the fixed pair $1,2$.
+For (3) use B\'ezout's identity to write $u_n k_n+v_n l_n=1$
+with $|u_n|+|v_n|\le 2+k_n+l_n$. Theorem~\ref{th:rigid} applied
+to $a_n=h k_n$ and $b_n=h l_n$ gives (1).
+\end{proof}
+
+\subsection{The exceptional parameters}
+
+For nonquadratic $K$ let $\mathcal L=\{h>0:e^{-hK}\in\LP\}$.
+If $\mathcal L$ is empty, then any two admissible sequences
+$a_n,b_n=o(n)$ with $|a_n-b_n|$ bounded must satisfy
+$|a_n-b_n|\to0$. Otherwise a subsequence would have a positive
+limiting absolute difference, contradicting
+Theorem~\ref{th:rigid}. By Theorem~\ref{th:sep} their separation
+is then at most $4\max(a_n,b_n)e^{-n/2}$ for large $n$.
+If $\mathcal L$ is nonempty there is a more precise description.
+
+\begin{corollary}\label{co:lattice}
+Suppose $\mathcal L\ne\varnothing$ and $K$ is nonquadratic. There
+exists $h_*>0$ such that $\mathcal L=h_*\N$. All parameters in this
+set are admissible in every degree. There exist constants $c_K,C_K>0$
+such that for large $n$
+\[
+   a\in\Hy_n,\quad a\le c_K n
+       \quad\Longrightarrow\quad
+      \operatorname{dist}(a,h_*\N)\le C_K e^{-n/2}.
+\]
+\end{corollary}
+\begin{proof}
+Start with $h\in\mathcal L$. The function $e^{-hK}$ has the
+representation \eqref{eq:LP}, by the proof of
+Theorem~\ref{th:rigid} with constant parameters $h,2h$.
+It has a zero since $K$ is nonquadratic. Divide $h$ by the
+greatest common divisor of the multiplicities to obtain $h_*$.
+Taking the corresponding root of the product shows $h_*\in\mathcal L$.
+The multiplicities of $F_*=e^{-h_*K}$ have greatest common divisor
+one. For any $b\in\mathcal L$ the logarithmic derivative of
+$e^{-bK}$ is $b/h_*$ times that of $F_*$ by meromorphic continuation.
+Consequently $b/h_*$ times each multiplicity is integral, proving
+$\mathcal L=h_*\N$.
+
+Choose finitely many distinct zeros of $F_*$ with multiplicities
+$m_j$ of greatest common divisor one. Around each take two fixed
+concentric circles enclosing just this zero, with the closed annulus
+free of zeros. For all sufficiently large $n$, $p_{h_*}$ has exactly
+$m_j$ zeros inside every circle in this annulus by uniform convergence
+and Rouch\'e's theorem. Apply \eqref{eq:W-local} with $b=h_*$ in
+each annulus. Taking $c_K>0$ small, for any $a\le c_K n$ in
+$\Hy_n$ there are integers $l_j$ with
+$|h_*l_j-a m_j|\le C_K e^{-n/2}$. A fixed integer combination of
+the $m_j$ is one. This gives the distance bound to $h_*\mathbb Z$,
+and zero is excluded for large $n$ by the lower bound for admissible
+parameters in \eqref{eq:count} after scaling.
+\end{proof}
+
+\paragraph{If simple zeros are required.}
+There is also an exact integer classification for simplicity.
+When $e^{-K}\notin\LP$ the least integer threshold for simple
+real zeros is of linear order, by Theorems~\ref{th:universal}
+and~\ref{th:int}. Otherwise use \eqref{eq:LP} with $h=1$, including
+the pure Gaussian case. If the product has infinitely many zeros,
+or the Gaussian coefficient $\rho\{0\}$ is positive, every positive
+integer gives simple real zeros. In the remaining case let $d$ be the
+finite number of zeros counted with multiplicity. A positive integer
+$t$ gives simple real zeros exactly when $td\ge n-1$.
+
+To verify this, a factor $1-cD$, $c\ne0$, decreases the multiplicity
+at each old root by one and introduces only simple new roots, by
+the logarithmic derivative test. A real exponential factor translates
+the polynomial. For finitely many zeros and no Gaussian factor,
+start from $x^n$ and count the $td$ factors. For infinitely many
+zeros, reserve $n-1$ factors to apply last. The remaining symbol is
+still in $\LP$ and first gives a real-rooted polynomial. Finally
+a positive Gaussian coefficient allows a factor $e^{-sD^2}$,
+$s>0$, to be applied last. If the resulting polynomial $p$ has
+a zero of multiplicity $k\ge2$ at $x_0$, then $e^{uD^2}p$ has
+only real zeros for $0<u<s$ by the remaining Gaussian factor.
+But $u^{-k/2}(e^{uD^2}p)(x_0+\sqrt u\,x)$ tends locally uniformly,
+as $u\downarrow0$, to a nonzero multiple of $e^{D^2}x^k$.
+The latter has vanishing coefficient of $x^{k-1}$ and positive
+coefficient of $x^{k-2}$, which is impossible for a monic
+real-rooted polynomial. This contradicts continuity of zeros
+on compact disks about a nonreal zero of the limit.
+
+% PART 9
+\section{Intervals about the exceptional powers}\label{s:widths}
+
+For the width results suppose $K$ is nonquadratic and analytic near
+zero, with $\mathcal L=h_*\N$ as in
+Corollary~\ref{co:lattice}.
+
+\begin{theorem}\label{t:width}
+With $\mathcal L=h_*\N$ as above, take $\tau=m h_*$, $m\in\N$.
+There are constants $c,C,\delta>0$ depending on $K$ such that
+for all large $n$ and $1\le m\le\delta n$,
+\begin{equation}\label{e:width}
+ \Hy_n\cap[\tau-h_*/3,\tau+h_*/3]\ \subseteq\
+ \left[\tau-(Cm/n)^{n/2},\ \tau+(Cm/n)^{n/2}\right].
+\end{equation}
+If the Gaussian coefficient $\rho\{0\}$ of \eqref{eq:LP} is positive,
+then the interval
+\[
+             \left[\tau-(cm/n)^{n/2},\ \tau+(cm/n)^{n/2}\right]
+\]
+consists entirely of parameters giving simple real zeros. Thus, for
+every $m=o(n)$ in this case, the logarithm of the length of the
+admissible component containing $\tau$ is
+$-(n/2)\log(n/m)+O_K(n)$.
+\end{theorem}
+\begin{proof}
+Choose finitely many distinct zeros of $e^{-h_*K}$ with multiplicities
+$d_j$ having greatest common divisor one. Around each take a fixed
+closed annulus whose inner and outer circles enclose only that zero
+and on which the function is zero-free. The Taylor polynomials
+$p_{h_*}$ converge uniformly on compact sets. Thus the count on every
+circle in each annulus is $d_j$ for large $n$ by Rouch\'e's theorem.
+For $a\in\Hy_n$ with $a\le c_K n$, $c_K$ small, apply
+Lemma~\ref{l:comparison} with $b=h_*$ in each annulus. Taking a
+fixed integer combination of the $d_j$ equal to one yields
+\[
+        \dist(a,h_*\mathbb Z)\le
+        C_K(a+h_*)\big(C_K(a+h_*)/n\big)^{n/2}.
+\]
+For $|a-\tau|\le h_*/3$ the left side is $|a-\tau|$ and
+$a+h_*\le (7/3)m h_*$. Absorb the prefactor using $m\le n$ and
+enlarge $C$ in \eqref{e:width}. Choose $\delta$ small enough that
+the right side there is less than $h_*/3$ for large $n$.
+
+For the reverse inclusion write $\sigma^2=\rho\{0\}>0$.
+The polynomial at $\tau$ obtained from the Gaussian factor of
+\eqref{eq:LP} is the monic Hermite polynomial of scale $\sigma$.
+Its consecutive zero gaps are at least
+$\pi\sigma/\sqrt{n+1/2}$. Indeed, in unit scale multiply the Hermite
+polynomial by $e^{-x^2/4}$ to obtain a solution $y$ of
+$y''+(n+1/2-x^2/4)y=0$. Integrate against $y$ between consecutive
+zeros and apply the interval Poincar\'e inequality.
+
+Real translations and the factors $1-b\partial_x$, $b\ne0$,
+do not decrease the minimum gap. To see the latter assertion take
+$b>0$ by reflection and denote the roots of the input by
+$\lambda_1<\cdots<\lambda_n$, of minimum gap $d$. The new roots
+$\mu_i$ solve $F(x)=\sum_j(x-\lambda_j)^{-1}=1/b$, with
+$\lambda_i<\mu_i<\lambda_{i+1}$ for $i<n$ and $\mu_n>\lambda_n$.
+If $\mu_i+d\le\lambda_{i+1}$ the gap claim is immediate.
+Otherwise $\mu_i+d$ lies in the same interval as $\mu_{i+1}$.
+For $1\le j<n$ the denominators
+$\mu_i+d-\lambda_{j+1}\le\mu_i-\lambda_j$ have equal sign, so
+the first reciprocal is at least the second. The omitted first
+term of $F(\mu_i+d)$ is positive and the omitted last term of
+$F(\mu_i)$ is negative. Hence $F(\mu_i+d)>F(\mu_i)$, proving
+$\mu_{i+1}>\mu_i+d$ by strict decrease. Apply this to finite
+subproducts of \eqref{eq:LP} raised to the $m$-th power and scaled
+by $1/\sqrt\tau$. Passing to the limit in degree $n$ preserves the
+gap. Thus the zeros $x_i$ of $P_{n,\tau}$ have gaps at least
+$d=c_0/\sqrt n$ for some $c_0>0$ depending only on $K$.
+
+At the two points $x_i\pm d/3$ the signs of $P_{n,\tau}$ are
+opposite and the absolute values are at least
+\[
+  (d/3)^n (i-1)!(n-i)!\ge(d/3)^n(n-1)!/2^{n-1}
+                                      \ge(c_2\sqrt n)^n .
+\]
+At each test point $x$, \eqref{e:supp} gives
+$|x|\le C_2 n/\sqrt\tau$ for $\tau\le C_3 n$. Take a fixed small
+$\epsilon>0$ such that $K$ is analytic on $|z|\le2\epsilon$.
+On $|z|=\epsilon\sqrt\tau$, $\tau/2\le t\le3\tau/2$, we have
+\[
+ \left|\partial_t\exp\{xz-tK(z/\sqrt t)\}\right|
+ \le C_4 e^{C_4 n},
+\]
+since the derivative of the exponent equals
+$-K(u)+uK'(u)/2$ at $u=z/\sqrt t$. Hence
+$|\partial_t P_{n,t}(x)|\le n!(C_5/\sqrt\tau)^n$ by Cauchy's
+estimate. The signs persist for $|t-\tau|\le(cm/n)^{n/2}$ if
+$c$ is sufficiently small, using $n!\le n^n$. All $n$ disjoint
+test intervals thus contain simple real zeros. This proves the
+claimed inclusions and the assertion about lengths.
+\end{proof}
+
+\subsection{Sharpness of the multiplier condition}\label{s:sharpmult}
+Take a standard Gaussian $G$ and an independent standard exponential
+$E$, and set $X=\sqrt{1-b^2}\,G+b(E-1)$, $0<b<1$. Then
+\[
+             e^{-K(z)}=e^{-(1-b^2)z^2/2+bz}(1-bz).
+\]
+The unique simple zero gives $h_*=1$ and the Gaussian coefficient
+is positive. Choose $a=1$, $b_n=1+\epsilon_n$ with
+$\epsilon_n=(c/n)^{n/2}$ as in Theorem~\ref{t:width}. Both
+parameters are admissible. For a fixed $h>0$ outside $\N$ take
+$v_n$ the nearest integer to $h/\epsilon_n$ and $u_n=-v_n$.
+Then $u_na+v_nb_n\to h$ and the ratio in \eqref{e:size} tends
+to $1/2$, while $e^{-hK}$ has no entire extension. This proves
+sharpness of Theorem~\ref{th:rigid}.
+
+\subsection{One sublinear sequence need not yield any lattice}
+The following construction uses genuine laws. Fix $c=1/4$,
+$d=1/3$, and for $1<\alpha<2$ put
+\[
+ K_\alpha(z)=
+ (1-c^2-\alpha d^2)z^2/2-cz-\log(1-cz)
+                  +\alpha\big(-dz-\log(1-dz)\big).
+\]
+This is the cumulant generating function of a centered variance-one
+sum of independent scaled Gaussian, exponential and gamma variables,
+the gamma shape being $\alpha$. The Gaussian coefficient is positive.
+If $\alpha$ is irrational then $\mathcal L=\varnothing$, since
+logarithmic derivatives at $1/c$ and $1/d$ would force both $h$ and
+$h\alpha$ to be integers for any $h\in\mathcal L$.
+
+For any rational $p/q\in(1,2)$ the function $e^{-qK_{p/q}}$
+is in $\LP$ with a positive Gaussian factor. The polynomials
+$P_{n,q}$ are therefore simple and real-rooted for all $n$.
+Choose integers $n(q)\ge q^2$ with $n(q)$ increasing. In degree
+$n(q)$ simplicity and real-rootedness persist on an open neighborhood
+of $\alpha=p/q$. The union of these neighborhoods over reduced
+denominators $q\ge N$ is open and dense in $(1,2)$ for every $N$.
+Intersect over $N$ and remove the countable set of rationals.
+The Baire category theorem leaves a dense set of irrational choices
+for which $q\in\Hy_{n(q)}$ for infinitely many $q$, with
+$q/n(q)\to0$ and $\mathcal L=\varnothing$. One can enforce
+$q\le f(n(q))$ for any prescribed $f(n)\to\infty$ by taking
+$n(q)$ large enough. Hence an arbitrarily slow divergent sequence
+of admissible parameters alone does not imply the existence of a
+Laguerre--P\'olya power.
+% PART 10
+\section{The exact exponential factor in the widths}\label{s:exact}
+The preceding argument can be refined to identify the constant
+inside the $n$-th power. Keep the nonquadratic lattice case, and
+write $g=\rho\{0\}\in[0,1)$ for the Gaussian variance in
+\eqref{eq:LP}. For $\tau\in h_*\N$ put
+\begin{align*}
+ w_n^-(\tau)&=\sup\{w\in[0,h_*/3]:[\tau-w,\tau+w]\subset\Hy_n\},\\
+ w_n^+(\tau)&=\max\{|a-\tau|:a\in\Hy_n,\ |a-\tau|\le h_*/3\}.
+\end{align*}
+These quantities allow for disconnected components and include
+the possibility of an isolated point.
+\begin{theorem}\label{t:exact}
+For every sequence $\tau=\tau_n\in h_*\N$ with $\tau=o(n)$,
+\begin{equation}\label{e:exact}
+ \lim_{n\to\infty}\sqrt{\frac n\tau}\,\big(w_n^-(\tau)\big)^{1/n}
+ =
+ \lim_{n\to\infty}\sqrt{\frac n\tau}\,\big(w_n^+(\tau)\big)^{1/n}
+ =\frac{\sqrt{e g}}L .
+\end{equation}
+When $g>0$ the same limit for the inner radius holds if all zeros
+are required to be simple.
+\end{theorem}
+
+\begin{proof}
+Throughout this proof $m=\tau/h_*$. Write $F_*=e^{-h_* K}$ and use
+\eqref{eq:LP} for $h=h_*$, with distinct zeros $\zeta$ of multiplicity
+$d_\zeta$. Then
+\[
+ a_k=h_*^{-1}\sum_\zeta d_\zeta\zeta^{-k}\quad(k\ge3),\qquad
+ h_*^{-1}\sum_\zeta d_\zeta\zeta^{-2}=1-g,\qquad
+ L=\max_\zeta|\zeta|^{-1}.
+\]
+The last identity follows from the upper bound on absolute
+coefficients and the lower bound from a nearest zero at even orders.
+Set $R=1/L$.
+
+\paragraph{Weak convergence at lattice points.}
+Let $\mu_{n,t}$ be the empirical law of the roots of $P_{n,t}$
+divided by $\sqrt n$ at an admissible time. We claim
+\begin{equation}\label{e:weak}
+                  \mu_{n,\tau}\Longrightarrow\sigma_g ,
+\end{equation}
+where $\sigma_g$ is the centered semicircle of variance $g$ and
+$\sigma_0=\delta_0$. Indeed the Gaussian factor in
+$F_*(z/\sqrt\tau)^m$ first gives the Hermite polynomial of scale
+$\sqrt g$. In unit scale its normalized roots are the eigenvalues
+of the symmetric tridiagonal matrix with adjacent entries
+$\sqrt{j/n}$, $1\le j<n$, by the Hermite recurrence. The normalized
+odd traces vanish and the normalized trace of the $2k$-th power
+tends to $\binom{2k}{k}\int_0^1 v^k\,\dd v$ by summing returning
+walks of fixed length. The matrix norms are bounded by two. This
+gives the semicircle limit.
+
+Each additional factor $(1-bz)e^{bz}$, $b=1/(\sqrt\tau\,\zeta)$,
+sends an ordered real list $x$ to the spectrum $y$ of
+$\operatorname{diag}(x)-bI+b\mathbf1\mathbf1^\top$ by the determinant
+lemma, including repeated roots by continuity. Its diagonal is $x$.
+Thus $y$ majorizes $x$, as also follows by adding the largest
+diagonal entries in a spectral decomposition. Furthermore
+$\|y\|_2^2-\|x\|_2^2=n(n-1)b^2$ by taking the trace of the square.
+For any fixed finite set of zeros, applying their $m d_\zeta$ factors
+changes the empirical distribution functions by $O(m/n)$ after an
+overall translation of size $O(\sqrt{m/n})$ in normalized coordinates.
+This follows from rank-one interlacing and summing the translations.
+
+For the remaining factors use transitivity of majorization. If $x,y$
+are the ordered lists before and after a finite tail, summation by
+parts gives $\langle x,y-x\rangle\ge0$ and hence
+\[
+ \frac{\|y-x\|_2^2}{n^2}
+ \le \frac{\|y\|_2^2-\|x\|_2^2}{n^2}
+ \le h_*^{-1}\sum_{\zeta\text{ in the tail}}d_\zeta/\zeta^2.
+\]
+Pass to all remaining factors by coefficient convergence. This
+bounded squared transport cost tends uniformly to zero as the finite
+set increases, proving \eqref{e:weak}.
+
+\paragraph{Weak convergence throughout the admissible window.}
+Take $a\in\Hy_n$ with $|a-\tau|\le h_*/3$. By
+Theorem~\ref{t:width}, $|a-\tau|\le(C\tau/n)^{n/2}$, in particular
+$a/\tau\to1$. For $Q_t(Z)=n^{-n/2}P_{n,t}(\sqrt n Z)$, Cauchy's
+derivative estimate from the end of that proof gives, on compact
+sets of complex $Z$,
+\[
+ |Q_a(Z)-Q_\tau(Z)|\le
+ |a-\tau|\, n^{-n/2} n! (C_1/\sqrt{\tau})^n
+                 e^{C_1\tau+C_1|Z|\sqrt{n\tau}}
+ \le C_2^n e^{o(n)} .
+\]
+Here $C_2$ is independent of the compact set and the $o(n)$
+is locally uniform. For $\operatorname{Im}Z>C_2+1$,
+$|Q_\tau(Z)|\ge(\operatorname{Im}Z)^n$, so $Q_a/Q_\tau\to1$
+locally uniformly there. Taking logarithmic derivatives gives
+convergence of the difference of the Cauchy transforms to zero
+on this half-plane. Tightness by the second moment bound, holomorphic
+uniqueness and \eqref{e:weak} prove
+\begin{equation}\label{e:windowweak}
+                            \mu_{n,a}\Longrightarrow\sigma_g .
+\end{equation}
+
+\paragraph{An entire multiplier for the upper bound.}
+The function
+$\Pi(z)=e^{h_*g z^2/2}F_*(z)$ is the product of the centered linear
+factors in \eqref{eq:LP}, and $K'\Pi=g z\Pi-\Pi'/h_*$ is entire as
+well. Both satisfy
+\begin{equation}\label{e:minimal}
+ \log\max_{|z|\le U}\bigl(1+|\Pi(z)|+|(K'\Pi)(z)|\bigr)=o(U^2).
+\end{equation}
+For $\Pi$ this follows by splitting off finitely many factors,
+whose log growth is $O(U+\log(2+U))$, and using
+$|(1-w)e^w|\le e^{|w|^2/2}$ on the tail. For $\Pi'$ use Cauchy's
+estimate with radius one.
+
+Now $W=\Pi p_a'+a(K'\Pi)p_a$ vanishes to order at least $n$ at
+zero. Fix $D>0$ and take $U=D\sqrt{n/a}$. Write $X_i$ for the
+normalized roots defining $\mu_{n,a}$. From the product for $J_a$
+and $n^k/(n)_k\le e^n$ we have
+\begin{equation}\label{e:uppercoeff}
+ \sum_{k=0}^n |[z^k]p_a|\,U^k
+ \le e^n\prod_i(1+D|X_i|)
+ = (e D)^n\prod_i(|X_i|+D^{-1}).
+\end{equation}
+The corresponding bound for $p_a'$ has an extra factor $n/U$.
+By \eqref{e:minimal}, $U\to\infty$ and $U^2=O_D(n)$, the other
+factors cost at most $e^{o(n)}$. For any small fixed $\epsilon>0$
+the maximum principle for $W/z^n$ on this growing disk yields
+\[
+  \max_{|z|\le R+\epsilon}|W(z)|
+  \le e^{o(n)}\big(e(R+\epsilon)\sqrt{a/n}\big)^n
+                    \prod_i(|X_i|+D^{-1}).
+\]
+Take $\epsilon$ so only the nearest zeros of $F_*$ lie in
+$|z|\le R+\epsilon$, and let $d$ be their total multiplicity.
+A common circle from Lemma~\ref{l:ring}, using times $a,a$ in the
+annulus $R+\epsilon/2\le |z|\le R+\epsilon$ gives
+$|p_a|\ge e^{-O_\epsilon(a)}$, while $|\Pi|$ is bounded below
+by a positive constant there. Integrate $W/(\Pi p_a)$ around
+that circle. After division by $2\pi i$ the result is
+$N_a(0,r)-ad/h_*$. Since $\tau d/h_*=m d$ is integral and
+$|a-\tau|\to0$, the absolute value is at least $d|a-\tau|/h_*$.
+This proves
+\[
+ \limsup_n \sqrt{\frac n\tau}\,|a-\tau|^{1/n}
+ \le e(R+\epsilon)\exp\left(\int\log(|x|+D^{-1})\,
+                                               \dd\sigma_g(x)\right).
+\]
+We used \eqref{e:windowweak} and uniform integrability of the
+positive logarithm by the common second moment bound. Let
+$D\to\infty$, then $\epsilon\downarrow0$. For $g=0$ the right
+side tends to zero. For $g>0$ it tends to $R\sqrt{e g}$ because
+\begin{equation}\label{e:log}
+  \inf_{u\in\R}\int\log|u-x|\,\dd\sigma_g(x)
+     =\int\log|x|\,\dd\sigma_g(x)=\tfrac12\log g-\tfrac12 .
+\end{equation}
+For example, in unit scale the potential on $[-2,2]$ is
+$u^2/4-1/2$, and it increases outwards off the interval.
+Indeed, writing $G(z)=(z-\sqrt{z^2-4})/2$ with $G\sim 1/z$,
+the real part of $G(z)^2/2-\log G(z)$ gives the potential in
+the upper half-plane by differentiation and normalization at
+infinity. Take the continuous boundary values and rescale.
+This establishes the upper bound in \eqref{e:exact}, since the
+maximizing $a$ may be chosen for each $n$.
+
+\paragraph{Lower bound at the same scale.}
+Suppose $g>0$ and take the test points $x=x_i\pm c_0/(3\sqrt n)$
+from Theorem~\ref{t:width} for the polynomial at $\tau$.
+Write $z=x/\sqrt n$ and set
+\[
+ V_n(z)=\frac1n\log\frac{|P_{n,\tau}(\sqrt n z)|}{n^{n/2}}
+        =\int\log|z-y|\,\dd\mu_{n,\tau}(y).
+\]
+The gap bound and the distance of each test point from the roots
+give $\mu_{n,\tau}(\{|y-z|<u\})\le C u$ for every $u>0$.
+Thus replacing the logarithm by $\log\max(|z-y|,\epsilon)$
+changes the integral by at most $C\epsilon$, by integrating the
+mass bound against $\dd u/u$ up to $\epsilon$. For any bounded
+sequence of test points in normalized coordinates,
+\eqref{e:weak} and \eqref{e:log} give
+$\liminf V_n(z)\ge(\log g-1)/2$, by first passing to a convergent
+subsequence of the points. For $|z|\to\infty$ the same clipping
+argument and tightness give $V_n(z)\to\infty$. In both cases
+\eqref{e:supp} gives $|z|\sqrt{\tau/n}=O(1)$, and for bounded $z$
+this expression tends to zero.
+
+Fix $0<q<R$ and $0<d<q\sqrt{e g}$. On $|u|=q\sqrt\tau$ and
+$|t-\tau|\le(d\sqrt{\tau/n})^n$, $K(u/\sqrt t)$ and its first
+derivative in the argument remain bounded uniformly for large $n$.
+Consequently
+\[
+ |P_{n,t}(x)-P_{n,\tau}(x)|
+ \le (d\sqrt{\tau/n})^n n! (q\sqrt\tau)^{-n}
+                   C_q e^{C_q \tau+q\sqrt\tau |x|}.
+\]
+Divide by $n^{n/2}$, take the logarithm and divide by $n$.
+By Stirling, the resulting upper bound is
+$\log(d/q)-1+q|z|\sqrt{\tau/n}+o(1)$. For bounded $z$ its
+limsup is strictly less than $(\log g-1)/2$ by the choice of $d$.
+For diverging $|z|$ it stays bounded while $V_n(z)$ diverges.
+Thus all signs persist simultaneously, proving simplicity on the
+entire prescribed interval. Let $d\uparrow q\sqrt{e g}$ and
+$q\uparrow R$ to complete the proof.
+\end{proof}
+
+For the mixed Gaussian and exponential example of Section~\ref{s:sharpmult}, this
+gives the exact root scale $\sqrt{e(1-b^2)}/b$ for every integer
+sequence $\tau=o(n)$. If the Gaussian variance vanishes,
+\eqref{e:exact} only specifies a zero limit at this scale. It does
+not require the admissible lattice points to be isolated.
+% PART 11
+\section{When the admissible set is exactly the lattice}\label{s:isolation}
+In the remaining finite-product case the narrow intervals collapse
+to points.
+\begin{theorem}\label{t:isolated}
+Suppose $\mathcal L=h_*\N$ for a nonquadratic $K$. If $g=0$
+and $F_*=e^{-h_*K}$ has only finitely many zeros, there exists
+$c_K>0$ such that for all sufficiently large $n$
+\begin{equation}\label{e:iso}
+            \Hy_n\cap(0,c_K n]=h_*\N\cap(0,c_K n] .
+\end{equation}
+In all other lattice cases every lattice point is interior to the
+set of parameters with simple real roots in each fixed degree.
+\end{theorem}
+\begin{proof}
+A positive Gaussian variance was treated in Theorem~\ref{t:width}
+by the gap argument, which yields simplicity at every lattice point
+in each degree. For infinitely many zeros one can reserve $n-1$
+linear factors to act last. The remaining symbol is in $\LP$ and
+gives a real-rooted polynomial. Each nontrivial factor $1-b\partial_x$
+reduces the multiplicity of every old root by one and creates only
+simple new roots, by the logarithmic derivative test. Hence the output
+is simple. Interior follows by continuity.
+
+Now let $g=0$ with only finitely many zeros. Write
+$F_*(z)=e^{\beta z}P(z)$ with $P(z)=\prod_{i=1}^d(1-b_i z)$,
+$d\ge1$ and all $b_i\ne0$ real. Assume \eqref{e:iso} fails.
+Then along some $n\to\infty$ there is $a=o(n)$ with $a\in\Hy_n$
+off the lattice. The distance estimate in the proof of
+Theorem~\ref{t:width}, together with \eqref{eq:count} after scaling,
+gives
+\[
+   s=a/h_*=m+\epsilon,\qquad m\in\N,\quad m=o(n),\quad
+   0<|\epsilon|^{1/n}\longrightarrow0.
+\]
+For $s>0$ define
+\[
+ q_s(z)=n^{-n}\big(P(\partial_x)^s x^n\big)\big|_{x=nz}
+       =\sum_{k=0}^n \frac{(n)_k}{n^k} A_k(s)z^{n-k},
+ \qquad A_k(s)=[u^k]P(u)^s.
+\]
+Its zeros are real by the assumption on $a$ and uniformly bounded,
+since a root $x$ of $P_{n,a}$ gives
+a root $(\sqrt a\,x+s\beta)/n$ here, and \eqref{e:supp} applies.
+
+\paragraph{Spectral gap at the integer power.}
+The polynomial $q_m$ has a zero at zero of multiplicity $n-md$.
+Every other zero has modulus at least $b_0/2$ for large $n$,
+where $b_0=\min_i|b_i|$. To prove this, work before division of
+the roots by $n$. A factor $1-b\partial_x$ acts on a real list
+$x$ by the eigenvalues of $\operatorname{diag}(x)+b\mathbf1\mathbf1^\top$.
+Apply the $l$ negative factors first. The largest $N=n-l$ coordinates
+are then zero. On applying the $k=md-l$ positive factors, the
+largest $N$ coordinates dominate, rank by rank, the list obtained by
+starting with $N$ zeros and applying $k$ copies of $1-b_0\partial_x$.
+Indeed restrict each rank-one update to the principal submatrix on
+the largest $N$ coordinates, use interlacing and then eigenvalue
+monotonicity on this submatrix. For $k\ge1$ the latter polynomial
+has $k$ positive roots given by $b_0$ times the spectrum of the
+$k$ by $k$ tridiagonal matrix with diagonal $\nu+2i-1$,
+$1\le i\le k$, and adjacent entries $\sqrt{i(i+\nu)}$,
+$1\le i<k$, where $\nu=N-k$. To verify this, the size-$j$
+leading characteristic polynomials are
+\[
+        \sum_{r=0}^j(-1)^r\binom jr(\nu+j)_r x^{j-r}.
+\]
+Substitute in the determinant recurrence with coefficients
+$x-(\nu+2j-1)$ and $-(j-1)(j-1+\nu)$, then compare at $j=k$
+with $(1-b_0\partial_x)^k x^N$ after removing the zero factor.
+The smallest eigenvalue is at least $\nu+1-2\sqrt{kN}\ge n/2$
+for large $n$ since $md=o(n)$. Reflection bounds the $l$ negative
+roots in the same way. This proves the gap.
+
+\paragraph{The zero cluster of a nearby admissible power.}
+Put $r=b_0/4$. On $|z|=r$ we have $|q_m(z)|\ge r^n$.
+Cauchy's estimate on a fixed small $u$-circle applied to
+$e^{nzu}P(u)^s\log P(u)$ gives $|q_s(z)-q_m(z)|\le|\epsilon|C^n$,
+using $n!n^{-n}\le1$. Thus on this circle
+$|q_s/q_m-1|\le|\epsilon|C_1^n=o(1)$. By Rouch\'e the inner cluster
+of $q_s$ contains precisely $n-md$ roots $z_j$. Moreover
+\[
+ \sum_{|z_j|<r} z_j^2
+ =\frac1{2\pi i}\int_{|z|=r}z^2
+       \left(\frac{q_s'}{q_s}-\frac{q_m'}{q_m}\right)\dd z
+ =-\frac1{\pi i}\int_{|z|=r}z\log(q_s/q_m)\,\dd z .
+\]
+Use the small logarithm on an annular neighborhood of the circle.
+The right side is bounded by $|\epsilon| C_2^n$ in modulus.
+Reality of all zeros now bounds the square of each inner root
+by this quantity. Since at most $md$ roots are outside, expansion
+in elementary symmetric functions and $n^j/(n)_j\le e^n$ give
+\begin{equation}\label{e:tiny}
+       |A_j(s)|\le C_3^n\big(|\epsilon|C_2^n\big)^{(j-md)/2}
+                    \qquad(md<j\le n).
+\end{equation}
+
+\paragraph{Backward recurrence.}
+Write $P_\ell=[u^\ell]P(u)$. The identity
+$P(P^s)'=sP'P^s$ gives
+\[
+     \sum_{\ell=0}^d(j-(s+1)\ell)P_\ell A_{j-\ell}(s)=0
+                          \qquad(j\ge d).
+\]
+Solve for $A_{j-d}(s)$ successively from $j=n$ down to $j=d$.
+The divisor $(j-(s+1)d)P_d$ has modulus at least $|P_d|/2$
+except possibly at $j=(m+1)d$, where its modulus equals
+$d|\epsilon P_d|$. Thus
+\[
+       1=|A_0(s)|\le(C_4 n)^n|\epsilon|^{-1}
+                         \max_{n-d<j\le n}|A_j(s)|.
+\]
+By \eqref{e:tiny} the right side tends to zero, since
+$j-md\ge n/2$ in this range for large $n$ and
+$\log(1/|\epsilon|)/n\to\infty$. This contradiction proves
+\eqref{e:iso}.
+\end{proof}
+% PART 12
+\appendix
+\section{A second proof by interlacing and the formal statements}
+\label{s:formal}
+
+The accompanying Lean development treats arbitrary formal series
+\eqref{eq:K}. It proves the two-sided bound
+\[
+      (d^3/3)^2 nL_n^2\le T_n\le \ca nL_n^2,
+             \qquad d=1/(2\cdot1944^2),
+\]
+and simplicity for positive $t\ge\ca nL_n^2$. The lower proof uses
+the grid of Proposition~\ref{pr:grid}, with the indicated coarser
+constant. Here is the variant of the upper proof used in Lean.
+It also gives interlacing without following zeros through a
+deformation.
+
+Keep $t>0$ fixed and put $p_k(X)=\exp(-tK(D))X^k$. Thus
+$P_{k,t}(x)=t^{-k/2}p_k(\sqrt t\,x)$. Suppose $L_n>0$.
+Take $q=1-2^{-1/3}$, $a=L_n/q$ and suppose $t\ge\ca n L_n^2$.
+For $1\le k<n$ let $x$ be a real zero of $p_k$ and put
+$u_i=a^i p_k^{(i)}(x)$ for $0\le i\le k$. Give these coordinates
+weights $(k+1)^i/(k)_i$ in the squared norm. The shift $S$ taking
+$u$ to $(u_1,\ldots,u_k,0)$ is contractive. In orthonormal
+coordinates it is the shift of Section~\ref{s:upper} in dimension
+$k+1$. The raising identity $p_{k+1}=(X-tK'(D))p_k$ and its
+derivatives give
+\[
+     \left(S+\sum_{j=2}^k b_j S^j+H S^*\right)u
+              = (ax/t)u+y e_0 ,
+\]
+where
+\[
+ b_j=a_{j+1}a^{1-j},\quad
+ H=\frac{(k+1)a^2}t,\quad y=-\frac at p_{k+1}(x).
+\]
+Indeed the $i$th coordinate of $S^*u$, for $i\ge1$, is
+$(k+1-i)u_{i-1}/(k+1)$ and $p'_{k+1}=(k+1)p_k$.
+
+Let $v$ be the projection of $Su$ orthogonal to $u$. Since
+$u_0=0$ and $u_k\ne0$, the commutator gives
+$\|\operatorname{proj}_{u^\perp}S^*u\|<\|v\|$.
+Telescoping at the scalar $\langle Su,u\rangle/\|u\|^2$
+bounds $\|\operatorname{proj}_{u^\perp}S^ju\|$ by $j\|v\|$.
+Taking the inner product with $v$ gives, since $v_0=u_1$,
+\[
+        y u_1 >
+          \left(1-H-\sum_{j=2}^k j q^{j-1}\right)\|v\|^2\ge0 ,
+\]
+using $|b_j|\le q^{j-1}$ and $H+(1-q)^{-2}\le2$.
+Thus $-p_{k+1}(x)/p_k'(x)>0$ at every such zero.
+
+Induct from $p_1=X$. If $p_k$ has simple real zeros $x_i$,
+the residues just obtained are positive, say $r_i$. Both
+polynomials are monic and centered, so
+\[
+             p_{k+1}(z)/p_k(z)=z-\sum_i r_i/(z-x_i).
+\]
+The imaginary part at a nonreal $z$ has the same sign as $\im z$.
+The two polynomials have no common zero, so $p_{k+1}$ is separable
+by its derivative identity. On each complementary real interval
+the quotient increases from $-\infty$ to $+\infty$. This proves
+strict interlacing. When $L_n=0$ one can use any positive majorant
+small enough for the prescribed $t$.
+
+The formalization proves the threshold inequalities, reality and
+simplicity just stated, using Lagrange interpolation for the
+partial fractions. The improved factor $d_n$, sharpness, arithmetic
+classification and width results are separate mathematical arguments.
+% PART 13
+\paragraph{Research status.}
+This draft was prepared with AI assistance in the proofs, writing,
+literature review and computational checks. It has not been reviewed
+by external referees. No claim of historical priority is made.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{AA} A. Alkan and H. Ana\c{c}, \emph{Quantitative Hermite
+approximation and real-zero thresholds for probabilistic Appell
+polynomials}, Int. J. Adv. Nat. Sci. Eng. Res. \textbf{10} (2026),
+no.~11, 15--26.
+\href{https://as-proceeding.com/index.php/ijanser/article/view/3309}{Article},
+\href{https://as-proceeding.com/index.php/ijanser/article/download/3309/3143/6384\#page=11}{Conjecture~6.1}.
+\bibitem{AP} O. Arizmendi and D. Perales,
+\emph{Cumulants for finite free convolution}, J. Combin. Theory Ser. A
+\textbf{155} (2018), 244--266. \arxiv{1611.06598}.
+\bibitem{BGKP} A. Belton, D. Guillot, A. Khare and M. Putinar,
+\emph{Preservers of totally positive kernels and P\'olya frequency
+functions}, \href{https://doi.org/10.5802/mrr.12}
+{Math. Res. Rep.} \textbf{3} (2022), 35--56.
+\bibitem{BS} J. Borcea and B. Shapiro, \emph{Finite Hermite--Poulain
+semigroups and finite free additive convolution},
+\href{https://www.researchgate.net/publication/405271422_FINITE_HERMITE-POULAIN_SEMIGROUPS_AND_FINITE_FREE_ADDITIVE_CONVOLUTION}{preprint},
+25 May 2026.
+\bibitem{C} A. Campbell, \emph{Free infinite divisibility, fractional
+convolution powers, and Appell polynomials},
+\href{https://doi.org/10.4171/DM/1071}{Doc. Math.} (2026).
+\arxiv{2412.20488}.
+\bibitem{CJ} A. Campbell and J. Jalowy, \emph{P\'olya--Schur problems
+and free probability}, \arxiv{2605.31356}.
+\bibitem{Duran} A.~J. Dur\'an, \emph{Brenke polynomials with real
+zeros and the Riemann Hypothesis}, \arxiv{2405.18940v1}.
+\bibitem{Groe} K. Gr\"ochenig, \emph{Schoenberg's theory of totally
+positive functions and the Riemann zeta function}, \arxiv{2007.12889v1}.
+\bibitem{MSS} A.~W. Marcus, D.~A. Spielman and N. Srivastava,
+\emph{Finite free convolutions of polynomials},
+\href{https://doi.org/10.1007/s00440-021-01105-w}
+{Probab. Theory Related Fields} \textbf{182} (2022), 807--848.
+\bibitem{Sh} Y. Shmalo, \emph{Uniform root bounds in the finite
+free central limit theorem}, 22 December 2026.
+\href{https://doi.org/10.5281/zenodo.25533307}{doi:10.5281/zenodo.25533307}.
+\href{https://github.com/yspennstate/uniform-root-bounds-in-the-finite-free-central-limit-theorem/blob/1cde7a20438a701cb523aea041d05e176fc99e49/uniform-root-bounds-in-the-finite-free-central-limit-theorem.tex\#L298-L307}{Theorem~6},
+\href{https://github.com/yspennstate/uniform-root-bounds-in-the-finite-free-central-limit-theorem/blob/1cde7a20438a701cb523aea041d05e176fc99e49/uniform-root-bounds-in-the-finite-free-central-limit-theorem.tex\#L597-L605}{open problem~4}.
+\end{thebibliography}
+\endgroup
+\end{document}

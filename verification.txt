@@ -1,0 +1,93 @@
+Verification of appell
+Local run, 2026-12-27 UTC
+
+The repository's verify.sh was run with prebuilt upstream dependencies,
+a fresh directory for all new modules, one thread, warnings treated as
+errors, and both optional replay stages enabled.
+
+SKIP_UPSTREAM=1 LEAN4LEAN_DIR="$PWD/lean4lean" EXPORT=1 \
+  bash verify.sh "$PWD/ffc"
+
+Lean4Lean source d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436
+The pinned upstream version, axiom reports and selected
+replay messages follow. Temporary paths and per-declaration replay traces
+are omitted. Export hashes identify this run and need not be reproducible
+across builds. Counts include all transitive dependencies of the exports.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+c07d901ebccc442e189ec5ba329b6459a2793139874201d2776338afc6a94d63  Coefficients.lean
+eea14d40279146f1f7b18edfc0a2ecfd66c57f58f91059ffa57672767462f859  Symbols.lean
+71e1e9e81886479ab96fc30af74d66e9d617e8a703d75e3aece4c595c54d1d99  Grid.lean
+5df0331173dc50325ac3e1d6c1d5bc4b516af5e2f59d36636e1eda27d5eb6472  AppellRoots.lean
+380dd0743cee6717c62d21525e2802e0ad400ae4a3f22fe45f8b8c24319b51f2  RootBounds.lean
+d79de0d3f9ccad3512dd84cdccd781485bb4ffe49a45ffda7bd41ef4211a7a29  GridControl.lean
+27cb7f7e1c2c0f15e2fe2eaa211cc9d6ba9652622a5a928879545a8cba62988f  AppellThreshold.lean
+'Appell.finite_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Appell.real_tail_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+edf087de6b308636e31e6d0b53e04923be95c5f16c7136dce7f859a527d694e5  WeightedShift.lean
+52707cdebf28448901b306fd5c5f6824717895e057527a35d82f528f6a8a69ab  Recurrence.lean
+29a4369f23efabe0d418942fd99b5589b9baeff8fa68e2dc54da2c1d3279420f  JetSign.lean
+644cb3e6b5b710bdc2705e473c4579c09751db4d35131e3bfc31b375b7132d4f  Interlacing.lean
+6c8c0731fcf7116f75642280405c190959b80b36f11f0ff66feb729596af424d  AppellUpper.lean
+'Appell.real_tail_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+c6708147807f7962043a38ee2b35c58e8430bcfd00afc550b5fa275a911ec1c4  Statements.lean
+'Appell.grid_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Appell.upper_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Appell.universal_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Appell.linear_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean elaboration complete.
+
+replaying Coefficients
+replaying Symbols
+replaying Grid
+replaying AppellRoots
+replaying RootBounds
+replaying GridControl
+replaying AppellThreshold
+replaying WeightedShift
+replaying Recurrence
+replaying JetSign
+replaying Interlacing
+replaying AppellUpper
+replaying Statements
+Appell modules replayed by leanchecker.
+acbcb1573597b5b14adcd1c61ac77f7e58dde750de5a684768b426260f1509fb  lean4lean (executable)
+replaying Coefficients
+checked 3 declarations
+replaying Symbols
+checked 20 declarations
+replaying Grid
+checked 17 declarations
+replaying AppellRoots
+checked 17 declarations
+replaying RootBounds
+checked 6 declarations
+replaying GridControl
+checked 23 declarations
+replaying AppellThreshold
+checked 14 declarations
+replaying WeightedShift
+checked 60 declarations
+replaying Recurrence
+checked 40 declarations
+replaying JetSign
+checked 38 declarations
+replaying Interlacing
+checked 22 declarations
+replaying AppellUpper
+checked 20 declarations
+replaying Statements
+checked 33 declarations
+Appell modules replayed by Lean4Lean.
+Exporting Appell.finite_grid Appell.grid_lower Appell.slope_pos Appell.real_tail_lower Appell.Shift.strict_residual Appell.jet_sign Appell.real_tail_upper Appell.upper_pos Appell.lower_pos Appell.grid_obstruction Appell.upper_at_scale Appell.universal_threshold Appell.linear_threshold
+  6259437 336877317 hh.ndjson
+ca57a510b8a592bfcc035c3f53069fb8b040e8de49da700190f162d9599ea03e  hh.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+Lean default kernel accepts the solution
+nanoda_bin 0.4.17
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 51995 declarations with no errors
+Full proof closure accepted by both checkers.

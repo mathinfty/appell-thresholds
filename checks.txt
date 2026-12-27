@@ -1,0 +1,37 @@
+Hand certificate: Re B'' >= 253420741/684500000, threshold factor 39.9808092116
+Bernoulli pole and recurrence certificate: liminf >= 14.2784523577
+101x39 rational grid: maximum 0.6191626643 at i=100
+Interpolation 0.0007173919, tail 0.0029252240, threshold factor 27.7488727020
+60 rational exponential, Wronskian, jet, scaling and moment recurrence cases
+30 rational time-grid extrapolations
+Formal n=100000 r=1/5 T_n/n >= 25.00000000, indefinite Hankel size 8
+Formal n=1000000 r=3/20 T_n/n >= 44.44444444, indefinite Hankel size 19
+Formal n=1000000 r=7/50 T_n/n >= 51.02040816, indefinite Hankel size 34
+Formal n=100000000 r=27/200 T_n/n >= 54.86968450, indefinite Hankel size 76
+Bernoulli n=100000 r=1/3 T_n/(nL^2) >= 9.00000000, indefinite Hankel size 11
+Bernoulli n=1000000 r=3/10 T_n/(nL^2) >= 11.11111111, indefinite Hankel size 17
+Bernoulli n=10000000 r=27/100 T_n/(nL^2) >= 13.71742112, indefinite Hankel size 65
+Mixed n= 8 sign=-1 nonreal at 2^(-1), simple at 2^(-2)
+Mixed n= 8 sign=+1 simple at 2^(-1)
+Mixed n=12 sign=-1 nonreal at 2^(-2), simple at 2^(-3)
+Mixed n=12 sign=+1 simple at 2^(-1)
+Mixed n=16 sign=-1 nonreal at 2^(-4), simple at 2^(-5)
+Mixed n=16 sign=+1 simple at 2^(-1)
+Mixed n=20 sign=-1 nonreal at 2^(-8), simple at 2^(-9)
+Mixed n=20 sign=+1 nonreal at 2^(-8), simple at 2^(-9)
+Mixed n=24 sign=-1 nonreal at 2^(-13), simple at 2^(-14)
+Mixed n=24 sign=+1 nonreal at 2^(-13), simple at 2^(-14)
+2520 rational Jacobi recurrences and 18 mixed-sign finite-product obstructions.
+Window n=64 sign=-1: nonreal at 2^(-64), scaled sample 4.000000
+Window n=64 sign=+1: nonreal at 2^(-64), scaled sample 4.000000
+Window n=64: all simple on |t-1| <= 2^(-97), scaled sample 2.797959
+Window n=128 sign=-1: nonreal at 2^(-219), scaled sample 3.455902
+Window n=128 sign=+1: nonreal at 2^(-219), scaled sample 3.455902
+Window n=128: all simple on |t-1| <= 2^(-256), scaled sample 2.828427
+Window n=256 sign=-1: nonreal at 2^(-597), scaled sample 3.177669
+Window n=256 sign=+1: nonreal at 2^(-597), scaled sample 3.177669
+Window n=256: all simple on |t-1| <= 2^(-638), scaled sample 2.843785
+Window n=512 sign=-1: nonreal at 2^(-1485), scaled sample 3.030612
+Window n=512 sign=+1: nonreal at 2^(-1485), scaled sample 3.030612
+Window n=512: all simple on |t-1| <= 2^(-1530), scaled sample 2.851495
+All assertions passed.
